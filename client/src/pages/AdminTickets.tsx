@@ -39,7 +39,6 @@ const SERVICE_TYPES = [
   "On-Site Visit",
   "Device Setup",
   "Software Fix",
-  "Custom PC Build",
   "Consultation",
   "Other",
 ];

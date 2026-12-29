@@ -5,7 +5,6 @@ A full-stack web application built with React, TypeScript, Express, and Vite. De
 ## 🚀 Features
 
 - **Web Design & Development**: Custom website design and development for small businesses
-- **PC Builder**: Interactive PC configuration tool
 - **Service Showcase**: Braiding and auto service demo components
 - **Responsive Design**: Mobile-friendly UI with Tailwind CSS
 - **Real-time Updates**: React Query for data management
@@ -97,7 +96,6 @@ Edit the following files to customize content:
 - `client/src/pages/Services.tsx` - Services page
 - `client/src/components/demos/BraidingDemo.tsx` - Braiding service demo
 - `client/src/components/demos/MechanicDemo.tsx` - Auto service demo
-- `client/src/pages/BuildPC.tsx` - PC builder configuration
 
 ## 📦 Building
 
@@ -170,7 +168,6 @@ For production, set these in your Vercel project settings.
 - [ ] User authentication
 - [ ] Quote booking system
 - [ ] Payment integration
-- [ ] Advanced PC builder with compatibility checking
 - [ ] Admin dashboard
 
 ## 📞 Support

@@ -136,11 +136,11 @@ export default function BookConsultation() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="border-l-2 border-green-800 pl-5">
                 <h3 className="text-xs font-bold text-green-400 uppercase tracking-[0.2em] mb-2">Email</h3>
-                <p className="text-white text-sm">sonoaac@gmail.com</p>
+                <p className="text-white text-sm">sonoaacsupport@gmail.com</p>
               </div>
               <div className="border-l-2 border-green-800 pl-5">
                 <h3 className="text-xs font-bold text-green-400 uppercase tracking-[0.2em] mb-2">Phone</h3>
-                <p className="text-white text-sm">(201) 349-6917</p>
+                <p className="text-white text-sm">(862) 423-8875</p>
               </div>
             </div>
           </motion.div>

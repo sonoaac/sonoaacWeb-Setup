@@ -20,7 +20,7 @@ export function useSubmitContact() {
           const error = api.contact.create.responses[400].parse(await res.json());
           throw new Error(error.message);
         }
-        throw new Error("Failed to send message");
+        throw new Error("Your message didn't send. Please call or text (862) 423-8875.");
       }
       return api.contact.create.responses[201].parse(await res.json());
     },

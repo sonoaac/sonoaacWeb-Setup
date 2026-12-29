@@ -110,7 +110,7 @@ function getRecommendation(answers: Answers): Recommendation {
         { label: "Storage", value: "1TB NVMe SSD minimum", note: "Large AAA games are 100GB+ — space fills fast" },
       ],
       ctaLabel: "Get Device Setup",
-      ctaHref: "/contact",
+      ctaHref: "/book?service=device-matching",
       secondaryLabel: "Compare Gaming Laptops",
       secondaryHref: "/knowledge-base",
     };
@@ -157,7 +157,7 @@ function getRecommendation(answers: Answers): Recommendation {
         { label: "Display note", value: "MacBook Air 13\" or 15\" both have excellent Liquid Retina displays — accurate colors out of the box" },
       ],
       ctaLabel: "Get Device Setup",
-      ctaHref: "/contact",
+      ctaHref: "/book?service=device-matching",
       secondaryLabel: "Compare Laptops",
       secondaryHref: "/knowledge-base",
     };
@@ -183,7 +183,7 @@ function getRecommendation(answers: Answers): Recommendation {
         { label: "Connectivity", value: "Wi-Fi model is fine if router is nearby; Cellular if the iPad moves around" },
       ],
       ctaLabel: "Get iPad Setup",
-      ctaHref: "/contact",
+      ctaHref: "/book?service=device-matching",
       secondaryLabel: "Compare Tablets",
       secondaryHref: "/knowledge-base",
     };
@@ -193,14 +193,14 @@ function getRecommendation(answers: Answers): Recommendation {
   if (device === "desktop") {
     if (has("gaming") || has("creative")) {
       return {
-        tag: "Custom Desktop",
-        title: "Custom-Built Desktop PC",
+        tag: "Performance Desktop",
+        title: "Gaming or Creative Desktop",
         summary:
-          "A custom desktop gives you the most performance per dollar for gaming or creative work — Sonoaac specs and builds it to your exact needs.",
+          "A performance desktop gives you the most power per dollar for gaming or creative work — Sonoaac recommends the right one and sets it up for you.",
         why: [
           "Significantly more power than any laptop at the same budget",
           "Upgradeable: add more RAM, a better GPU, or more storage later",
-          "Sonoaac handles parts sourcing, assembly, and full OS setup",
+          "Sonoaac handles the recommendation and full OS setup",
           "Ideal for gaming rigs, video editing workstations, and rendering machines",
         ],
         minSpecs: [
@@ -210,10 +210,10 @@ function getRecommendation(answers: Answers): Recommendation {
           { label: "RAM", value: "32GB DDR5 for gaming; 64GB for creative workstations", note: "Desktop RAM is affordable — don't underbuy. 32GB future-proofs well." },
           { label: "Storage", value: "1TB NVMe SSD for OS and apps + 2TB HDD or 2nd SSD for storage" },
         ],
-        ctaLabel: "Get a Custom Build Quote",
-        ctaHref: "/my-tech/build-pc",
-        secondaryLabel: "Contact for Specs",
-        secondaryHref: "/contact",
+        ctaLabel: "Get Desktop Help",
+        ctaHref: "/book?service=device-matching",
+        secondaryLabel: "See Devices",
+        secondaryHref: "/my-tech",
       };
     }
     return {
@@ -234,7 +234,7 @@ function getRecommendation(answers: Answers): Recommendation {
         { label: "Display", value: "Any 1080p or 1440p external monitor — a 27\" 1440p IPS is the sweet spot" },
       ],
       ctaLabel: "Get Setup Help",
-      ctaHref: "/contact",
+      ctaHref: "/book?service=device-matching",
     };
   }
 
@@ -258,7 +258,7 @@ function getRecommendation(answers: Answers): Recommendation {
         { label: "Important note", value: "Chrome OS cannot run Windows software — only web and Android apps" },
       ],
       ctaLabel: "Contact for Setup",
-      ctaHref: "/contact",
+      ctaHref: "/book?service=device-matching",
     };
   }
 
@@ -279,11 +279,11 @@ function getRecommendation(answers: Answers): Recommendation {
         minSpecs: [
           { label: "Processor", value: "Intel Core i5 (Gen 8+) or AMD Ryzen 5", note: "Avoid Celeron and Pentium — they're too slow for modern web apps and Teams." },
           { label: "RAM", value: "16GB minimum", note: "Outlook + Chrome + Teams running together uses 8–12GB RAM easily. 8GB will feel tight." },
-          { label: "Storage", value: "256GB SSD — mandatory", note: "An HDD makes even basic tasks feel painful in 2025." },
-          { label: "Microsoft 365", value: "$6.99/month (Personal) or $6/user/month (Business Basic)", note: "Includes Outlook, Word, Excel, OneDrive, and Teams. Worth it over a one-time purchase — always updated." },
+          { label: "Storage", value: "256GB SSD — mandatory", note: "An HDD makes even basic tasks feel painful." },
+          { label: "Microsoft 365", value: "$9.99/month (Personal) or $7/user/month (Business Basic)", note: "Includes Outlook, Word, Excel, OneDrive, and Teams. Worth it over a one-time purchase — always updated." },
         ],
         ctaLabel: "Contact for a Recommendation",
-        ctaHref: "/contact",
+        ctaHref: "/book?service=device-matching",
       };
     }
 
@@ -304,10 +304,10 @@ function getRecommendation(answers: Answers): Recommendation {
           { label: "RAM", value: "8GB minimum, 16GB recommended", note: "8GB handles email, Word, and a few browser tabs. 16GB if you keep many tabs open." },
           { label: "Storage", value: "256GB SSD — not HDD", note: "SSD is mandatory. An HDD will make the computer feel broken by comparison — boot takes 60+ seconds vs 8 seconds on SSD." },
           { label: "Battery", value: "Look for 10+ hours real-world life", note: "ARM chips (Apple M-series, Snapdragon X) deliver the best battery for light work." },
-          { label: "Microsoft 365", value: "$6.99/month Personal — Word, Excel, Outlook, OneDrive 1TB, Teams", note: "Recommended over one-time Office purchase: you get cloud sync, mobile apps, and always-updated software." },
+          { label: "Microsoft 365", value: "$9.99/month Personal — Word, Excel, Outlook, OneDrive 1TB, Teams", note: "Recommended over one-time Office purchase: you get cloud sync, mobile apps, and always-updated software." },
         ],
         ctaLabel: "Get It Set Up",
-        ctaHref: "/contact",
+        ctaHref: "/book?service=device-matching",
         secondaryLabel: "See Devices",
         secondaryHref: "/my-tech",
       };
@@ -323,7 +323,7 @@ function getRecommendation(answers: Answers): Recommendation {
           "Teams + Outlook + Chrome + OneDrive running together typically uses 8–14GB RAM",
           "Intel Core i5/i7 or AMD Ryzen 5/7 handle Office's AI Copilot features smoothly",
           "A fast SSD means OneDrive syncs quickly and large Excel files open in seconds",
-          "Microsoft 365 is $6.99–$12.50/month and includes far more than just Office apps",
+          "Microsoft 365 is $7–$14/month and includes far more than just Office apps",
         ],
         minSpecs: [
           { label: "Processor", value: "Intel Core i5/i7 (Gen 11+) or AMD Ryzen 5/7 5000+", note: "Intel Core Ultra models include an NPU for AI Copilot features in Word and Excel. AMD is more affordable." },
@@ -332,12 +332,12 @@ function getRecommendation(answers: Answers): Recommendation {
           { label: "OS", value: "Windows 11 Pro recommended", note: "Pro allows joining a business domain, BitLocker encryption, and Remote Desktop access." },
           {
             label: "Microsoft 365 Plans",
-            value: "Personal $6.99/mo · Family $9.99/mo · Business Basic $6/user · Business Standard $12.50/user",
+            value: "Personal $9.99/mo · Family $12.99/mo · Business Basic $7/user · Business Standard $14/user",
             note: "Business Standard includes full desktop apps. Business Basic is cloud-only (browser versions of Office). Personal/Family for home users.",
           },
         ],
         ctaLabel: "Get Microsoft 365 Setup",
-        ctaHref: "/contact",
+        ctaHref: "/book?service=it-support",
         secondaryLabel: "See Work Devices",
         secondaryHref: "/my-tech",
       };
@@ -363,9 +363,9 @@ function getRecommendation(answers: Answers): Recommendation {
           { label: "Internet", value: "10+ Mbps upload for HD video, 5 Mbps minimum for SD", note: "Use Ethernet cable instead of Wi-Fi when possible — drops cause stuttering and call disconnects." },
         ],
         ctaLabel: "Get Full Setup",
-        ctaHref: "/contact",
-        secondaryLabel: "Remote IT Support",
-        secondaryHref: "/services#remote",
+        ctaHref: "/book?service=device-matching",
+        secondaryLabel: "IT Support",
+        secondaryHref: "/services#it-support",
       };
     }
 
@@ -389,9 +389,9 @@ function getRecommendation(answers: Answers): Recommendation {
           { label: "Display", value: "27\"+ 1440p or 4K external monitor for desk work", note: "Multiple windows side-by-side is a major productivity boost in development." },
         ],
         ctaLabel: "Get Dev Setup Help",
-        ctaHref: "/contact",
-        secondaryLabel: "Custom PC Build",
-        secondaryHref: "/my-tech/build-pc",
+        ctaHref: "/book?service=device-matching",
+        secondaryLabel: "Compare Devices",
+        secondaryHref: "/knowledge-base",
       };
     }
 
@@ -414,9 +414,9 @@ function getRecommendation(answers: Answers): Recommendation {
         { label: "GPU", value: "Dedicated GPU (NVIDIA RTX 4060+) if doing any visual work", note: "Integrated GPU is fine for Office. Dedicated GPU required for editing, 3D, or rendering." },
       ],
       ctaLabel: "Get Full Setup",
-      ctaHref: "/contact",
-      secondaryLabel: "Custom PC Build",
-      secondaryHref: "/my-tech/build-pc",
+      ctaHref: "/book?service=device-matching",
+      secondaryLabel: "Compare Devices",
+      secondaryHref: "/knowledge-base",
     };
   }
 
@@ -440,7 +440,7 @@ function getRecommendation(answers: Answers): Recommendation {
           { label: "Note", value: "Chromebooks cannot run desktop Windows or Mac apps" },
         ],
         ctaLabel: "Get Setup Help",
-        ctaHref: "/contact",
+        ctaHref: "/book?service=device-matching",
       };
     }
     return {
@@ -460,7 +460,7 @@ function getRecommendation(answers: Answers): Recommendation {
         { label: "Microsoft 365", value: "Many universities offer Microsoft 365 Education free — check with your school's IT department before paying." },
       ],
       ctaLabel: "Get It Set Up",
-      ctaHref: "/contact",
+      ctaHref: "/book?service=device-matching",
       secondaryLabel: "Compare Devices",
       secondaryHref: "/knowledge-base",
     };
@@ -485,7 +485,7 @@ function getRecommendation(answers: Answers): Recommendation {
       { label: "Display", value: "1080p, 15 inch — best balance of screen size and portability" },
     ],
     ctaLabel: "Get It Set Up",
-    ctaHref: "/contact",
+    ctaHref: "/book?service=device-matching",
     secondaryLabel: "Compare Devices",
     secondaryHref: "/knowledge-base",
   };

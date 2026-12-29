@@ -2,6 +2,7 @@ import type { Express } from "express";
 import type { Server } from "http";
 import { randomBytes } from "crypto";
 import { storage } from "./storage";
+import { fallBackIfDbUnreachable } from "./db";
 import { sendContactEmail, sendAdminNotification } from "./email";
 import { api } from "@shared/routes";
 import { z } from "zod";
@@ -50,7 +51,7 @@ export async function registerRoutes(
     try {
       const input = api.contact.create.input.parse(req.body);
       const submission = await storage.createContactSubmission(input);
-      await sendContactEmail(input.name, input.email, input.message).catch(console.error);
+      await sendContactEmail(input.name, input.email, input.message);
       res.status(201).json(submission);
     } catch (err) {
       if (err instanceof z.ZodError) {
@@ -70,7 +71,7 @@ export async function registerRoutes(
       const ticket = await storage.getTicketByToken(req.params.token);
       if (!ticket) return res.status(404).json({ message: "Ticket not found or link has expired." });
       if (new Date(ticket.tokenExpiresAt) < new Date()) {
-        return res.status(410).json({ message: "This tracking link has expired. Contact us at sonoaac@gmail.com." });
+        return res.status(410).json({ message: "This tracking link has expired. Contact us at sonoaacsupport@gmail.com." });
       }
       // Never expose internalNotes to customer
       const { internalNotes: _internal, ...safe } = ticket as any;
@@ -270,6 +271,7 @@ Date:               ${val(d.clientDate)}
     }
   });
 
+  await fallBackIfDbUnreachable();
   await seedDatabase();
 
   return httpServer;

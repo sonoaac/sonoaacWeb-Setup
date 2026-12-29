@@ -2,12 +2,10 @@ import { Link } from "wouter";
 
 const serviceLinks = [
   { label: "IT Support", path: "/it-support" },
-  { label: "On-Site Services", path: "/on-site-services" },
-  { label: "Software Fixes", path: "/software-fixes" },
   { label: "Device Setup", path: "/device-setup" },
   { label: "Business IT", path: "/business-it" },
   { label: "Web Development", path: "/services" },
-  { label: "My Tech", path: "/my-tech" },
+  { label: "Device Matching", path: "/my-tech" },
 ];
 
 export default function Footer() {
@@ -63,6 +61,20 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/warranty">
+                  <button className="text-green-700 text-xs hover:text-green-400 transition-colors uppercase tracking-[0.15em]">
+                    Device Warranty
+                  </button>
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy">
+                  <button className="text-green-700 text-xs hover:text-green-400 transition-colors uppercase tracking-[0.15em]">
+                    Privacy Policy
+                  </button>
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact">
                   <button className="text-green-700 text-xs hover:text-green-400 transition-colors uppercase tracking-[0.15em]">
                     Contact Us
@@ -70,7 +82,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/book-consultation">
+                <Link href="/book">
                   <button className="text-green-700 text-xs hover:text-green-400 transition-colors uppercase tracking-[0.15em]">
                     Book Consultation
                   </button>
@@ -80,7 +92,7 @@ export default function Footer() {
             <span className="text-xs uppercase tracking-[0.35em] text-green-800 block mb-2">
               Contact
             </span>
-            <p className="text-green-700 text-xs">contact@sonoaac.com</p>
+            <p className="text-green-700 text-xs">sonoaacsupport@gmail.com</p>
           </div>
         </div>
 
@@ -89,8 +101,8 @@ export default function Footer() {
           <p className="text-green-900 text-xs">
             &copy; {year} Sonoaac. All rights reserved.
           </p>
-          <p className="text-green-900 text-xs text-right">
-            Software purchases are nonrefundable. Sonoaac recommends and does not sell software directly.
+          <p className="text-green-900 text-xs sm:pr-24">
+            No tracking. No ads. No cookies of our own.
           </p>
         </div>
       </div>

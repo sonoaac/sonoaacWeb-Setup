@@ -16,7 +16,7 @@ No test framework is configured — `npm run check` is the closest equivalent.
 
 ## Architecture
 
-This is a monorepo with a React SPA frontend, Express backend, and shared types — all in TypeScript. The site is for **Sonoaac** (SNC), an IT services company offering consultations, remote/on-site support, device setup, and custom PC builds.
+This is a monorepo with a React SPA frontend, Express backend, and shared types — all in TypeScript. The site is for **Sonoaac** (SNC), an IT services company offering consultations, remote/on-site support, device setup, and web development.
 
 ```
 client/src/    → React frontend (Vite entry: client/index.html)
@@ -71,11 +71,10 @@ Base font size is `clamp(17px, 1.1vw + 14px, 20px)` on `<html>`, so all Tailwind
 | `/` | `Home` |
 | `/services` | `Services` |
 | `/my-tech` | `MyTech` |
-| `/my-tech/build-pc` | `BuildPC` |
 | `/contact` | `Contact` |
+| `/book` | `Book` (3-step booking, Calendly) |
 | `/knowledge-base` | `KnowledgeBase` |
 | `/service-agreement` | `ServiceAgreement` |
-| `/trade-in` | `TradeIn` |
 
 Legacy routes (`/it-support`, `/on-site-services`, `/device-setup`, `/software-fixes`, `/business-it`, `/book-consultation`, `/buy-ready-computer`, `/build-pc`) all redirect to consolidated pages via `<RedirectTo>` in `App.tsx`. Several legacy page files (`ITSupport.tsx`, `OnSiteServices.tsx`, etc.) still exist in `client/src/pages/` but are no longer imported.
 

@@ -1,7 +1,9 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
+import { useSubmitContact } from "@/hooks/use-contact";
 import TechMatcher from "@/components/features/TechMatcher";
+import { PAGES, usePageMeta } from "@/lib/page-meta";
 
 // ── Find Your Match — Pre-built PC Data ─────────────────────────────────────
 
@@ -58,8 +60,9 @@ const selectClass =
   "w-full px-4 py-3 bg-black border border-green-900 text-white text-sm focus:border-green-500 focus:outline-none transition-colors appearance-none";
 
 export default function MyTech() {
+  usePageMeta(PAGES.myTech);
   const [matcherOpen, setMatcherOpen] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
+  const submitRequest = useSubmitContact();
 
   // Find Your Match filters
   const [budget, setBudget]     = useState<Budget>("Any");
@@ -83,7 +86,9 @@ export default function MyTech() {
     deviceType: "",
     useCase: "",
     mustHaves: "",
-    contact: "",
+    name: "",
+    email: "",
+    phone: "",
   });
 
   const handleInputChange = (
@@ -95,11 +100,18 @@ export default function MyTech() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setFormSubmitted(false);
-      setFormData({ businessOrPersonal: "", deviceType: "", useCase: "", mustHaves: "", contact: "" });
-    }, 4000);
+    submitRequest.mutate({
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      message: [
+        "DEVICE MATCHING REQUEST",
+        `Phone: ${formData.phone.trim() || "not given"}`,
+        `For: ${formData.businessOrPersonal}`,
+        `Device: ${formData.deviceType}`,
+        `Needed for: ${formData.useCase.trim()}`,
+        `Must-haves: ${formData.mustHaves.trim() || "none"}`,
+      ].join("\n"),
+    });
   };
 
   return (
@@ -114,18 +126,28 @@ export default function MyTech() {
             transition={{ duration: 0.5 }}
           >
             <span className="text-xs uppercase tracking-[0.4em] text-green-800 block mb-6">
-              My Tech
+              Find a Device
             </span>
             <h1 className="text-3xl md:text-5xl font-bold text-white mb-6">
               Get Matched to<br />the Right Device.
             </h1>
             <p className="text-gray-300 text-base leading-relaxed max-w-xl mb-4">
               Not sure what to buy? Tell us your needs and we'll recommend the right
-              laptop, desktop, iPad, or custom PC — then configure it completely for you.
+              laptop, desktop, or iPad — then configure it completely for you.
             </p>
-            <p className="text-green-800 text-xs uppercase tracking-[0.2em] mb-8">
-              Sonoaac recommends — we do not sell hardware directly.
+            <p className="text-green-800 text-xs uppercase tracking-[0.2em] mb-4">
+              Device matching starts at $199
             </p>
+            <ul className="space-y-2 list-disc pl-5 marker:text-green-400 mb-8">
+              {[
+                "A device matched to your needs and budget",
+                "Full setup: accounts, software, and updates",
+                "Malware protection installed and configured",
+                "One-year limited warranty when you buy the device through us: we replace it one time if it is accidentally broken",
+              ].map((item) => (
+                <li key={item} className="text-gray-300 text-sm">{item}</li>
+              ))}
+            </ul>
             <div className="flex flex-col sm:flex-row gap-4">
               <button
                 onClick={() => setMatcherOpen(true)}
@@ -150,7 +172,7 @@ export default function MyTech() {
               Filter by Your Needs
             </h2>
             <p className="text-gray-400 text-sm mb-8">
-              Set your filters and we'll show matching pre-built options. We recommend where to buy — you purchase directly.
+              Set your filters and we'll show matching pre-built options. Buy through us and get a <Link href="/warranty" className="underline underline-offset-2 font-bold text-white">one-year limited warranty</Link>, or buy from any store you like.
             </p>
 
             {/* Filter controls */}
@@ -227,7 +249,7 @@ export default function MyTech() {
               <div className="border border-green-900/30 p-8 text-center">
                 <p className="text-green-800 text-xs uppercase tracking-[0.2em] mb-2">No exact matches</p>
                 <p className="text-gray-500 text-sm">Try adjusting your filters, or
-                  {" "}<Link href="/contact"><button className="text-green-500 hover:text-green-300 transition-colors underline underline-offset-2">book a consultation</button></Link>
+                  {" "}<Link href="/book?service=device-matching"><button className="text-green-500 hover:text-green-300 transition-colors underline underline-offset-2">book a consultation</button></Link>
                   {" "}for a custom recommendation.
                 </p>
               </div>
@@ -264,7 +286,7 @@ export default function MyTech() {
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-green-400 font-bold text-sm">~${pc.price.toLocaleString()}</span>
-                        <Link href="/contact">
+                        <Link href="/book?service=device-matching">
                           <button className="text-[10px] text-green-800 uppercase tracking-[0.15em] hover:text-green-400 transition-colors">
                             Book Consult →
                           </button>
@@ -303,13 +325,13 @@ export default function MyTech() {
                 },
                 {
                   step: "03",
-                  title: "You purchase directly",
-                  detail: "Sonoaac does not sell hardware. We recommend where to buy. You purchase from the retailer of your choice.",
+                  title: "Buy it through us or on your own",
+                  detail: "Buy the device through us and it comes with the manufacturer's warranty plus our one-year limited warranty for accidental breaks. You can also buy it from any retailer you like.",
                 },
                 {
                   step: "04",
                   title: "We set it up for you",
-                  detail: "Once you have the device, we configure it completely — accounts, software, security, and optimization.",
+                  detail: "Once you have the device, we set it up completely: accounts, software, malware protection, and optimization.",
                 },
               ].map((item) => (
                 <div key={item.step} className="flex gap-6 sm:gap-10">
@@ -344,7 +366,6 @@ export default function MyTech() {
                 "Laptops — Windows and Mac, for work, school, and business",
                 "Desktops — high-performance systems for invoicing, editing, or multitasking",
                 "iPads — ideal for front-desk, POS, scheduling, and customer-facing use",
-                "Custom PC builds — spec'd to your exact needs and budget",
                 "Budget picks — solid, reliable devices that won't break the bank",
               ].map((item) => (
                 <li key={item} className="text-gray-300 text-sm">
@@ -434,30 +455,6 @@ export default function MyTech() {
         </div>
       </section>
 
-      {/* Build a Custom PC */}
-      <section className="px-6 py-16 md:py-24 border-b border-green-900/30">
-        <div className="max-w-4xl mx-auto">
-          <motion.div {...fadeUp}>
-            <span className="text-xs uppercase tracking-[0.4em] text-green-800 block mb-2">
-              Custom PC Builds
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Build Your Own PC
-            </h2>
-            <p className="text-gray-300 text-sm leading-relaxed max-w-xl mb-8">
-              Want something spec'd exactly to your needs? Use our PC builder to select
-              your components — processor, GPU, RAM, storage, case, and power supply —
-              then request a quote for assembly.
-            </p>
-            <Link href="/my-tech/build-pc">
-              <button className="px-8 py-4 bg-green-400 text-black font-bold text-xs uppercase tracking-[0.2em] hover:bg-green-300 transition-colors">
-                Open PC Builder
-              </button>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
       {/* Recommendation form */}
       <section id="recommendation" className="px-6 py-16 md:py-24 border-b border-green-900/30 scroll-mt-20">
         <div className="max-w-2xl mx-auto">
@@ -472,7 +469,7 @@ export default function MyTech() {
               Answer a few quick questions and we'll match you with the right setup.
             </p>
 
-            {formSubmitted ? (
+            {submitRequest.isSuccess ? (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -520,7 +517,6 @@ export default function MyTech() {
                     <option value="laptop">Laptop</option>
                     <option value="desktop">Desktop</option>
                     <option value="ipad">iPad</option>
-                    <option value="custom-pc">Custom PC Build</option>
                     <option value="other">Other / Not sure</option>
                   </select>
                 </div>
@@ -556,24 +552,66 @@ export default function MyTech() {
 
                 <div>
                   <label className="block text-xs font-bold text-green-500 uppercase tracking-[0.2em] mb-2">
-                    Email or Phone
+                    Name
                   </label>
                   <input
                     type="text"
-                    name="contact"
-                    value={formData.contact}
+                    name="name"
+                    aria-label="Name"
+                    autoComplete="name"
+                    value={formData.name}
                     onChange={handleInputChange}
-                    placeholder="your@email.com or (123) 456-7890"
                     required
                     className={inputClass}
                   />
                 </div>
 
+                <div>
+                  <label className="block text-xs font-bold text-green-500 uppercase tracking-[0.2em] mb-2">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    aria-label="Email"
+                    autoComplete="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    required
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-green-500 uppercase tracking-[0.2em] mb-2">
+                    Phone (optional)
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    aria-label="Phone (optional)"
+                    autoComplete="tel"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    className={inputClass}
+                  />
+                </div>
+
+                {submitRequest.isError && (
+                  <p role="alert" className="text-red-500 text-sm">{submitRequest.error.message}</p>
+                )}
+
+                <p className="text-gray-300 text-sm">
+                  We only use this to reply to you. Please don't include passwords or card numbers.{" "}
+                  <Link href="/privacy" className="underline underline-offset-2 font-bold text-white">Privacy Policy</Link>
+                </p>
+
                 <button
                   type="submit"
-                  className="w-full py-4 bg-green-400 text-black font-bold text-xs uppercase tracking-[0.2em] hover:bg-green-300 transition-colors"
+                  disabled={submitRequest.isPending}
+                  className="w-full py-4 bg-green-400 text-black font-bold text-xs uppercase tracking-[0.2em] hover:bg-green-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Request My Recommendation
+                  {submitRequest.isPending ? "Sending..." : "Request My Recommendation"}
                 </button>
               </form>
             )}

@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Monitor, MapPin, Cpu, Briefcase, Globe, Wrench } from "lucide-react";
+import { ArrowRight, Monitor, Cpu, Briefcase, Globe } from "lucide-react";
 import { Link } from "wouter";
 import MonitorIntro from "@/components/features/MonitorIntro";
 import HomeFAQ from "@/components/features/HomeFAQ";
+import { askHelp } from "@/lib/ask-help";
+import { PAGES, usePageMeta } from "@/lib/page-meta";
 
 const fadeUp = {
   initial: { opacity: 0, y: 28 },
@@ -12,36 +14,35 @@ const fadeUp = {
   transition: { duration: 0.5 },
 };
 
+const helpButtons = [
+  { label: "Slow computer", ask: "My computer is slow" },
+  { label: "Virus or scam", ask: "I think I have a virus. I got scammed" },
+  { label: "Wi-Fi or internet", ask: "My Wi-Fi isn't working" },
+  { label: "Printer", ask: "My printer won't print" },
+  { label: "Choose a new computer", href: "/my-tech" },
+  { label: "Something else", ask: "" },
+];
+
 const categoryTiles = [
-  { icon: Monitor,   label: "Remote Support",   sub: "Virus removal, OS fixes, M365",  link: "/services#remote"   },
-  { icon: MapPin,    label: "On Site Visit",     sub: "Home and office, NJ area",       link: "/services#onsite"   },
-  { icon: Cpu,       label: "Devices and Builds",sub: "Custom PCs, setup, TechMatcher", link: "/my-tech"           },
+  { icon: Monitor,   label: "IT Support",        sub: "Virus removal, resets, Wi-Fi, printers", link: "/services#it-support" },
+  { icon: Cpu,       label: "Device Matching",   sub: "Setup and malware protection included", link: "/my-tech"           },
   { icon: Briefcase, label: "Business IT",       sub: "Email, networks, small teams",   link: "/services#business" },
   { icon: Globe,     label: "Web Development",   sub: "Custom sites built from scratch",link: "/services#web"      },
-  { icon: Wrench,    label: "Software Fixes",    sub: "Resets, malware, performance",   link: "/services#software" },
 ];
 
 const pricingCards = [
-  { service: "Remote Virus Removal",       price: "$49",  note: "Per session"                       },
-  { service: "Full PC Reset and Reinstall",price: "$79",  note: "Windows or Mac"                    },
-  { service: "On Site Setup Visit",        price: "$99",  note: "First hour, NJ area"               },
-  { service: "Custom PC Build Consult",    price: "$59",  note: "Parts and build plan included"     },
+  { service: "IT Support",                 price: "$99",  note: "Remote or on site"                 },
+  { service: "Device Matching",            price: "$199", note: "Setup and malware protection included"},
   { service: "Business Email (M365)",      price: "$129", note: "Setup and configuration"           },
   { service: "Custom Website",             price: "$499", note: "Mobile responsive, built from scratch" },
 ];
 
 const serviceCards = [
   {
-    title: "Remote IT Support",
-    startingAt: "$49",
-    detail: "Virus removal, Microsoft 365, OS errors, app crashes, email config, driver issues, and security audits via Zoom, AnyDesk, or TeamViewer.",
-    link: "/services#remote",
-  },
-  {
-    title: "On Site Services",
+    title: "IT Support",
     startingAt: "$99",
-    detail: "Home and office visits for workstation setup, network configuration, hardware installs, and hands-on troubleshooting. We come to you.",
-    link: "/services#onsite",
+    detail: "Software and virus checks, virus removal, device resets, backups with the hard drive included, Wi-Fi connection, printer resets, and domain purchase. Remote or on site.",
+    link: "/services#it-support",
   },
   {
     title: "Business IT Solutions",
@@ -50,16 +51,10 @@ const serviceCards = [
     link: "/services#business",
   },
   {
-    title: "Devices and Custom Builds",
-    startingAt: "$59",
-    detail: "Device recommendations, new device setup, PC and laptop resets, custom PC builds, data transfers, and our TechMatcher tool.",
+    title: "Device Matching",
+    startingAt: "$199",
+    detail: "The right device for your needs and budget, with full setup and malware protection included. One-year limited warranty when you buy the device through us.",
     link: "/my-tech",
-  },
-  {
-    title: "Software and App Fixes",
-    startingAt: "$49",
-    detail: "Full PC and laptop resets, performance issues, malware removal, login problems, driver errors, and Microsoft 365 troubleshooting.",
-    link: "/services#software",
   },
   {
     title: "Web Development",
@@ -70,20 +65,21 @@ const serviceCards = [
 ];
 
 const howItWorks = [
-  { step: "01", title: "Book a Consultation", body: "Fill out the quick contact form or call or text (201) 349-6917. Same day often available." },
+  { step: "01", title: "Book a Consultation", body: "Fill out the quick contact form or call or text (862) 423-8875. Same day often available." },
   { step: "02", title: "We Diagnose and Fix It", body: "Remote or on site, we identify the problem, give you a clear quote, and get to work." },
   { step: "03", title: "Back Up and Running", body: "Issue resolved, no jargon, no surprises. Follow up support included." },
 ];
 
+// Plays once per visit. Kept in memory only, so nothing is saved in the browser.
+let introPlayed = false;
+
 export default function Home() {
-  const [showIntro, setShowIntro] = useState(() => {
-    try { return !sessionStorage.getItem("sonoaac-intro"); }
-    catch { return true; }
-  });
+  usePageMeta(PAGES.home);
+  const [showIntro, setShowIntro] = useState(!introPlayed);
 
   const handleIntroComplete = () => {
     setShowIntro(false);
-    try { sessionStorage.setItem("sonoaac-intro", "1"); } catch {}
+    introPlayed = true;
   };
 
   return (
@@ -92,43 +88,35 @@ export default function Home() {
       <div className="min-h-screen bg-black">
 
         {/* ── Hero ──────────────────────────────────────────────────────── */}
-        <section className="px-6 sm:px-10 lg:px-16 pt-20 pb-24 md:pt-28 md:pb-32 border-b border-green-900/30">
+        <section className="px-6 sm:px-10 lg:px-16 pt-8 pb-12 md:pt-14 md:pb-16 border-b border-green-900/30">
           <div className="max-w-5xl mx-auto">
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-              <p className="section-label">Sonoaac IT Services</p>
-              <h1
-                style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 900, fontSize: "clamp(2.6rem, 6vw, 5rem)", lineHeight: 1.05, letterSpacing: "-0.02em", color: "#000", marginBottom: "1.25rem" }}
-              >
-                Fast, Friendly IT Help.<br />
-                <em style={{ fontStyle: "italic", fontWeight: 900 }}>On Site. Remote. Anywhere.</em>
+              <h1 style={{ fontWeight: 900, fontSize: "clamp(2.1rem, 5vw, 3.6rem)", lineHeight: 1.1, color: "#000", marginBottom: "0.6rem" }}>
+                What do you need help with?
               </h1>
-              <p style={{ fontSize: "1.1rem", lineHeight: 1.75, color: "#444", maxWidth: "600px", marginBottom: "2.5rem" }}>
-                NJ based tech support for homes, freelancers, and small businesses.
-                Remote troubleshooting, on site visits, device setup, custom PC builds,
-                and web development all under one name.
+              <p style={{ fontSize: "20px", lineHeight: 1.5, color: "#333", marginBottom: "1.5rem" }}>
+                Friendly tech help, at your place in New Jersey or online. Tap one, or call or text us.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 mb-16">
-                <Link href="/contact">
-                  <button className="btn-primary inline-flex items-center gap-2">
-                    Book a Consultation <ArrowRight size={16} />
-                  </button>
-                </Link>
-                <a href="#pricing">
-                  <button className="btn-outline">See Pricing</button>
-                </a>
+              <div className="home-help">
+                {helpButtons.map((b) =>
+                  "ask" in b
+                    ? <button key={b.label} type="button" onClick={() => askHelp(b.ask)}>{b.label}</button>
+                    : <Link key={b.label} href={b.href}>{b.label}</Link>,
+                )}
               </div>
+              <a href="#pricing" className="home-prices">See our prices</a>
 
               {/* Stat strip */}
               <div className="flex flex-wrap gap-x-12 gap-y-4 pt-7 border-t border-green-900/30">
                 {[
                   ["Remote and On Site", "Two ways to help"],
                   ["NJ Based",           "NJ and tri-state coverage"],
-                  ["Registered US Business", "Licensed and insured"],
+                  ["Registered US Business", "Upfront pricing"],
                   ["By Appointment",     "Same day often available"],
                 ].map(([label, sub]) => (
                   <div key={label}>
                     <div style={{ fontFamily: "'Times New Roman', serif", fontWeight: 900, fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.18em", color: "#000" }}>{label}</div>
-                    <div style={{ fontFamily: "'Times New Roman', serif", fontSize: "0.72rem", color: "#999", marginTop: "2px" }}>{sub}</div>
+                    <div style={{ fontFamily: "'Times New Roman', serif", fontSize: "0.72rem", color: "#666", marginTop: "2px" }}>{sub}</div>
                   </div>
                 ))}
               </div>
@@ -140,17 +128,18 @@ export default function Home() {
         <section className="px-6 sm:px-10 lg:px-16 py-20 md:py-24 border-b border-green-900/30">
           <div className="max-w-5xl mx-auto">
             <motion.div {...fadeUp} className="mb-10">
-              <p className="section-label">Browse by Category</p>
+              <p className="section-label">What we do</p>
               <h2 style={{ fontFamily: "'Times New Roman', serif", fontWeight: 900, fontSize: "clamp(1.7rem, 3vw, 2.5rem)", color: "#000" }}>
-                What do you need?
+                Our services
               </h2>
             </motion.div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-green-900/20">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-green-900/20">
               {categoryTiles.map((tile, i) => {
                 const Icon = tile.icon;
                 return (
                   <motion.div
                     key={tile.label}
+                    className="bg-black"
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -192,7 +181,7 @@ export default function Home() {
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-green-900/20">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-green-900/20">
               {pricingCards.map((item, i) => (
                 <motion.div
                   key={item.service}
@@ -206,7 +195,7 @@ export default function Home() {
                   <div style={{ fontFamily: "'Times New Roman', serif", fontWeight: 900, fontSize: "2.4rem", color: "#000", lineHeight: 1 }}>
                     {item.price}
                   </div>
-                  <div style={{ fontFamily: "'Times New Roman', serif", fontWeight: 500, fontSize: "0.65rem", textTransform: "uppercase", letterSpacing: "0.2em", color: "#999", marginBottom: "14px" }}>
+                  <div style={{ fontFamily: "'Times New Roman', serif", fontWeight: 500, fontSize: "0.65rem", textTransform: "uppercase", letterSpacing: "0.2em", color: "#666", marginBottom: "14px" }}>
                     starting at
                   </div>
                   <div style={{ fontFamily: "'Times New Roman', serif", fontWeight: 800, fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.12em", color: "#000", marginBottom: "4px" }}>
@@ -287,7 +276,7 @@ export default function Home() {
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 {[
-                  { point: "Registered US Business",  sub: "Operating officially since day one. Fully licensed." },
+                  { point: "Registered US Business",  sub: "Based in New Jersey." },
                   { point: "Upfront Pricing",         sub: "Starting rates shown. Full quote before any work begins." },
                   { point: "Secure Remote Access",    sub: "Consent based sessions only. Your data stays yours." },
                   { point: "One on One Support",      sub: "You talk directly to the person doing the work." },
@@ -354,13 +343,13 @@ export default function Home() {
               </h2>
               <p style={{ fontSize: "1rem", color: "#555", maxWidth: "520px", marginBottom: "2.5rem", lineHeight: 1.75 }}>
                 Call or text{" "}
-                <a href="tel:+12013496917" style={{ color: "#000", fontWeight: 900 }}>(201) 349-6917</a>
+                <a href="tel:+18624238875" style={{ color: "#000", fontWeight: 900 }}>(862) 423-8875</a>
                 , or email{" "}
-                <a href="mailto:sonoaac@gmail.com" style={{ color: "#000", fontWeight: 900 }}>sonoaac@gmail.com</a>
+                <a href="mailto:sonoaacsupport@gmail.com" style={{ color: "#000", fontWeight: 900 }}>sonoaacsupport@gmail.com</a>
                 . Same day appointments often available.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/contact">
+                <Link href="/book">
                   <button className="btn-primary inline-flex items-center gap-2">
                     Book Consultation <ArrowRight size={16} />
                   </button>
@@ -368,7 +357,7 @@ export default function Home() {
                 <Link href="/services">
                   <button className="btn-outline">Browse Services</button>
                 </Link>
-                <a href="tel:+12013496917">
+                <a href="tel:+18624238875">
                   <button
                     style={{
                       padding: "16px 28px", border: "2px solid #ccc", background: "none",
@@ -379,7 +368,7 @@ export default function Home() {
                     onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "#000"; (e.currentTarget as HTMLElement).style.color = "#000"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "#ccc"; (e.currentTarget as HTMLElement).style.color = "#555"; }}
                   >
-                    (201) 349-6917
+                    (862) 423-8875
                   </button>
                 </a>
               </div>

@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import Section from "@/components/layout/LegalSection";
+import { PAGES, usePageMeta } from "@/lib/page-meta";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -8,31 +10,8 @@ const fadeUp = {
   transition: { duration: 0.5 },
 };
 
-const Section = ({
-  num,
-  title,
-  children,
-}: {
-  num: string;
-  title: string;
-  children: React.ReactNode;
-}) => (
-  <motion.div {...fadeUp} className="py-10 border-b border-green-900/25">
-    <div className="flex gap-6 sm:gap-10 flex-col sm:flex-row">
-      <span className="text-xs text-green-900 tracking-[0.3em] font-bold shrink-0 mt-1">
-        {num}
-      </span>
-      <div className="flex-1">
-        <h2 className="text-sm font-bold text-white uppercase tracking-[0.2em] mb-4">
-          {title}
-        </h2>
-        <div className="text-gray-300 text-sm leading-relaxed space-y-3">{children}</div>
-      </div>
-    </div>
-  </motion.div>
-);
-
 export default function ServiceAgreement() {
+  usePageMeta(PAGES.agreement);
   return (
     <div className="min-h-screen bg-black">
       {/* Hero */}
@@ -50,11 +29,11 @@ export default function ServiceAgreement() {
               Service Agreement
             </h1>
             <p className="text-gray-300 text-sm leading-relaxed max-w-xl mb-4">
-              By booking or using any Sonoaac service, you agree to the terms outlined
-              below. Please read carefully before your first appointment.
+              By booking a service, you agree to these terms. Please read them before
+              your first appointment.
             </p>
             <p className="text-green-800 text-xs uppercase tracking-[0.2em]">
-              Last updated: 2025
+              Last updated: December 29, 2026
             </p>
           </motion.div>
         </div>
@@ -65,13 +44,10 @@ export default function ServiceAgreement() {
         <div className="max-w-4xl mx-auto">
           <Section num="01" title="About Sonoaac">
             <p>
-              Sonoaac is a registered U.S. business providing IT support, troubleshooting,
-              device setup, web development, and related digital services. Services are
-              operated by an IT Support &amp; Digital Solutions Specialist.
+              Sonoaac is a registered U.S. business based in New Jersey. We provide IT support, device matching and setup, business IT, and web development.
             </p>
             <p>
-              Sonoaac operates as a service provider only. We do not sell hardware or
-              software directly. All product recommendations are advisory in nature.
+              You can buy a device through us or from any store you like. We don't sell software licenses.
             </p>
           </Section>
 
@@ -88,7 +64,10 @@ export default function ServiceAgreement() {
                 "New device setup",
                 "Web development and design",
                 "Business IT consulting",
-                "Tech recommendations for devices and software",
+                "Device matching and setup",
+                "Data backup",
+                "Wi-Fi and printer help",
+                "Domain purchase and setup",
               ].map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -117,33 +96,34 @@ export default function ServiceAgreement() {
 
           <Section num="04" title="Payment & Fees">
             <p>
-              Payment is due at the time of service unless otherwise agreed in writing.
-              Accepted payment methods will be communicated at the time of booking.
+              Prices on this site are starting prices. We tell you the price before work begins, and we don't add work or cost without your approval.
             </p>
             <p>
-              Service fees vary based on the type and complexity of work. Estimates provided
-              before service commencement are based on initial assessment and may be revised
-              if the scope of work changes.
+              Payment is due at the time of service unless we agree otherwise in writing.
             </p>
             <p>
-              Walk-in appointments are charged at a higher rate than scheduled appointments.
-              Travel fees may apply for on-site visits outside standard service areas.
+              Walk-ins cost more than scheduled appointments, and travel fees may apply outside our usual area. We tell you either amount before you agree to it.
+            </p>
+            <p>
+              Parts, software, and subscriptions are your cost and are only bought after you approve them. The items listed as included in section 05 are the exception.
             </p>
           </Section>
 
-          <Section num="05" title="Software Purchases">
+          <Section num="05" title="What Is Included">
             <p>
-              Sonoaac does not sell software. Any software recommended is purchased directly
-              by the client through official retailers or vendors.
-            </p>
-            <p className="font-bold text-green-400">
-              All software purchases are non-refundable once acquired. Sonoaac provides
-              recommendations only and is not responsible for software purchases made by
-              the client.
+              <strong>Backup drive:</strong> when you order a backup, one hard drive of up to 1TB is included in the price and is yours to keep. If you need more space, we tell you the extra cost first.
             </p>
             <p>
-              Sonoaac recommends only licensed, legitimate software. We do not assist
-              with or endorse the use of unlicensed, pirated, or unauthorized software.
+              <strong>Domain:</strong> when you order a domain purchase, the first two years of a standard-price domain are included. After that, you pay the yearly renewal. Domains priced as premium cost extra, and we tell you before buying.
+            </p>
+            <p>
+              <strong>Device Matching:</strong> includes setup and malware protection. No protection stops every threat.
+            </p>
+            <p>
+              <strong>Limited warranty:</strong> devices you buy through us come with the manufacturer's warranty plus our own one-year limited warranty. Ours replaces the device one time if it is accidentally broken in the first year. Software and virus work is not covered and costs extra. Read the <Link href="/warranty" className="underline underline-offset-2 font-bold text-white">full warranty</Link>, or call, text, or email us for a free copy.
+            </p>
+            <p>
+              <strong>Returns:</strong> we tell you the return policy for a device in writing before you pay. Software you buy from another company follows that company's refund policy.
             </p>
           </Section>
 
@@ -154,8 +134,8 @@ export default function ServiceAgreement() {
             </p>
             <p>
               Remote access is used solely to perform the requested service. Sonoaac will
-              not access, copy, or retain personal files, passwords, or data beyond what
-              is necessary to resolve the issue.
+              not access, copy, or keep personal files, passwords, or data beyond what
+              is needed to fix the issue or make a backup you asked for.
             </p>
             <p>
               The client may end the remote session at any time. By initiating a remote
@@ -163,33 +143,24 @@ export default function ServiceAgreement() {
             </p>
           </Section>
 
-          <Section num="07" title="Data & Privacy">
+          <Section num="07" title="Your Data">
             <p>
-              Sonoaac does not collect, store, or share personal data beyond what is
-              necessary to perform the requested service. Contact information provided
-              at booking is used for communication and scheduling purposes only.
+              Our <Link href="/privacy" className="underline underline-offset-2 font-bold text-white">Privacy Policy</Link> explains what we receive and how to have it deleted. We don't track you or sell your information.
             </p>
             <p>
-              Clients are responsible for backing up their own data before any service
-              involving system changes, resets, or reinstallations. Sonoaac strongly
-              recommends a full backup before any major work begins.
+              <strong>A reset erases your device.</strong> We ask for your approval before a reset or reinstall. Back up your files first, or order a backup from us and check it before we start.
             </p>
           </Section>
 
-          <Section num="08" title="Limitation of Liability">
+          <Section num="08" title="Limits on Liability">
             <p>
-              Sonoaac provides services on a best-effort basis. While every effort is made
-              to resolve issues professionally and thoroughly, Sonoaac does not guarantee
-              specific outcomes or results.
+              We work with reasonable care, but we can't promise that every device can be fixed or that every file can be recovered.
             </p>
             <p>
-              Sonoaac is not liable for data loss, hardware failure, or software issues
-              that arise after service has been performed, provided service was completed
-              in good faith and in accordance with this agreement.
+              To the extent New Jersey law allows, we aren't responsible for problems that were there before we started, for failures we didn't cause, or for files that weren't backed up. If we are responsible for a loss, the most we owe is the amount you paid for that service.
             </p>
             <p>
-              In no event shall Sonoaac's liability exceed the amount paid for the specific
-              service in question.
+              These limits don't apply to harm caused by our gross negligence, fraud, or intentional acts. They also don't take away your rights under the New Jersey Consumer Fraud Act, any warranty the law gives you, or any other right that New Jersey or federal law says can't be waived.
             </p>
           </Section>
 
@@ -209,18 +180,12 @@ export default function ServiceAgreement() {
             </p>
           </Section>
 
-          <Section num="10" title="Contact & Disputes">
+          <Section num="10" title="Questions & Disputes">
             <p>
-              For questions about this agreement or any service, contact Sonoaac directly
-              at <span className="text-green-400">sonoaac@gmail.com</span>.
+              Email sonoaacsupport@gmail.com or call or text (862) 423-8875. Please contact us first so we can try to fix the problem. You don't give up any legal right by doing that.
             </p>
             <p>
-              Disputes shall first be addressed through direct communication. Sonoaac is
-              committed to resolving client concerns fairly and promptly.
-            </p>
-            <p>
-              This agreement is governed by the laws of the State of New Jersey, United States.
-              Use of Sonoaac services constitutes acceptance of these terms.
+              New Jersey law governs this agreement.
             </p>
           </Section>
         </div>
@@ -237,7 +202,7 @@ export default function ServiceAgreement() {
               Questions about this agreement?
             </h2>
             <p className="text-gray-300 text-sm mb-8">
-              Contact us directly at sonoaac@gmail.com or reach out before your
+              Contact us directly at sonoaacsupport@gmail.com or reach out before your
               first appointment.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -246,7 +211,7 @@ export default function ServiceAgreement() {
                   Contact Us
                 </button>
               </Link>
-              <Link href="/book-consultation">
+              <Link href="/book">
                 <button className="px-8 py-4 border border-green-800 text-green-400 font-bold text-xs uppercase tracking-[0.2em] hover:border-green-400 transition-colors w-full sm:w-auto">
                   Book Consultation
                 </button>

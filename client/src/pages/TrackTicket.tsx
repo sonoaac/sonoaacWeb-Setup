@@ -97,7 +97,7 @@ export default function TrackTicket() {
           </h1>
           <p className="text-gray-400 mb-8 leading-relaxed">{msg}</p>
           <a
-            href="mailto:sonoaac@gmail.com"
+            href="mailto:sonoaacsupport@gmail.com"
             className="inline-block border border-green-900 text-green-400 px-6 py-3 text-sm hover:border-green-500 hover:text-green-300 transition-colors"
             style={{ fontFamily: "Times New Roman" }}
           >
@@ -202,7 +202,7 @@ export default function TrackTicket() {
                     {sendMessage.isPending ? "Sending…" : "Send Message →"}
                   </button>
                   {sendMessage.isError && (
-                    <p className="text-red-500 text-xs mt-2">Failed to send. Please email sonoaac@gmail.com directly.</p>
+                    <p className="text-red-500 text-xs mt-2">Failed to send. Please email sonoaacsupport@gmail.com directly.</p>
                   )}
                 </form>
               )}

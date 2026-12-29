@@ -16,7 +16,7 @@ No test framework is configured — `npm run check` is the closest equivalent.
 
 ## Architecture
 
-This is a monorepo with a React SPA frontend, Express backend, and shared types — all in TypeScript. The site is for **Sonoaac** (SNC), an IT services company offering consultations, remote/on-site support, device setup, and custom PC builds.
+This is a monorepo with a React SPA frontend, Express backend, and shared types — all in TypeScript. The site is for **Sonoaac** (SNC), an IT services company offering consultations, remote/on-site support, device setup, and web development.
 
 ```
 client/src/    → React frontend (Vite entry: client/index.html)
@@ -58,7 +58,7 @@ Base font size is `clamp(17px, 1.1vw + 14px, 20px)` on `<html>`, so all Tailwind
 - `ErrorBoundary` — wraps routes to catch and display render errors gracefully.
 
 **Feature components** (`client/src/components/features/`):
-- `HelpBot` — global chat/help widget.
+- `HelpBot`: help chat; answers live in `lib/kb/assistant.ts` and stay in the browser. Open it from anywhere with `askHelp()` in `lib/ask-help.ts`. On phones it is the Call / Text / Help / Book bar.
 - `QuoteBooklet` — multi-step quote flow used on service pages.
 - `TechMatcher` — multi-step device recommendation quiz modal; collects device type, use cases, budget, and portability preference, then returns a matched recommendation.
 - `MonitorIntro` — monitor/display visual component used on the Knowledge Base page.
@@ -71,11 +71,10 @@ Base font size is `clamp(17px, 1.1vw + 14px, 20px)` on `<html>`, so all Tailwind
 | `/` | `Home` |
 | `/services` | `Services` |
 | `/my-tech` | `MyTech` |
-| `/my-tech/build-pc` | `BuildPC` |
 | `/contact` | `Contact` |
+| `/book` | `Book` (3-step booking, Calendly) |
 | `/knowledge-base` | `KnowledgeBase` |
 | `/service-agreement` | `ServiceAgreement` |
-| `/trade-in` | `TradeIn` |
 
 Legacy routes (`/it-support`, `/on-site-services`, `/device-setup`, `/software-fixes`, `/business-it`, `/book-consultation`, `/buy-ready-computer`, `/build-pc`) all redirect to consolidated pages via `<RedirectTo>` in `App.tsx`. Several legacy page files (`ITSupport.tsx`, `OnSiteServices.tsx`, etc.) still exist in `client/src/pages/` but are no longer imported.
 
@@ -125,3 +124,9 @@ Copy `.env.example` to `.env`:
 - `API_BASE_URL` — Vite dev server URL (default: `http://localhost:5173`)
 - Optional: `STRIPE_SECRET_KEY`, `OPENAI_API_KEY`
 - Feature flags: `ENABLE_QUOTES`, `ENABLE_PC_BUILDER`, `ENABLE_SERVICES`
+
+## Knowledge Base and privacy
+
+- Answers live in `client/src/lib/kb/answers.tsx`; topics, slugs, short answers and search in `client/src/lib/kb/index.ts`. A question must match in both files.
+- `script/prerender.ts` runs in the build and writes HTML per page plus `sitemap.xml`. Add new public pages to `PAGES` in `client/src/lib/page-meta.ts`.
+- No tracking: no analytics, outside fonts, hotlinked images, cookies or browser storage. Calendly loads only after the visitor says yes. `vercel.json` headers block other hosts. If this changes, update `client/src/pages/Privacy.tsx`.

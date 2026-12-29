@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { BraidingDemo } from "@/components/demos/BraidingDemo";
 import { MechanicDemo } from "@/components/demos/MechanicDemo";
+import { PAGES, usePageMeta } from "@/lib/page-meta";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -11,6 +12,7 @@ const fadeUp = {
 };
 
 export default function Services() {
+  usePageMeta(PAGES.services);
   return (
     <div className="min-h-screen bg-black">
 
@@ -34,9 +36,7 @@ export default function Services() {
             </p>
             <div className="flex flex-wrap gap-3 text-xs text-green-800 uppercase tracking-[0.2em]">
               {[
-                ["Remote Support", "#remote"],
-                ["On-Site", "#onsite"],
-                ["Software Fixes", "#software"],
+                ["IT Support", "#it-support"],
                 ["Device Setup", "#device-setup"],
                 ["Business IT", "#business"],
                 ["Web Dev", "#web"],
@@ -50,53 +50,48 @@ export default function Services() {
         </div>
       </section>
 
-      {/* 01 — Remote IT Support */}
-      <section id="remote" className="px-6 py-16 md:py-24 border-b border-green-900/30 scroll-mt-20">
+      {/* 01 — IT Support (remote + on-site) */}
+      <section id="it-support" className="px-6 py-16 md:py-24 border-b border-green-900/30 scroll-mt-20">
         <div className="max-w-4xl mx-auto">
           <motion.div {...fadeUp}>
             <span className="text-xs uppercase tracking-[0.4em] text-green-800 block mb-2">
-              Remote IT Support
+              IT Support
             </span>
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Help Without a Site Visit
+              What We Fix
             </h2>
-            <p className="text-gray-300 text-sm leading-relaxed max-w-xl mb-10">
-              Secure remote sessions via Zoom, AnyDesk, or TeamViewer. We connect to your
-              device with your consent and resolve issues in real time.
+            <p className="text-gray-300 text-sm leading-relaxed max-w-xl mb-8">
+              Starting at $99, remote or on site.
             </p>
             <div className="space-y-0">
               {[
                 {
-                  title: "Virus & Malware Removal",
-                  detail: "Full scan, removal, and prevention setup. Protect your device and data.",
+                  title: "Software & Virus Check",
+                  detail: "Full diagnostics to find what is slowing down, crashing, or infecting your device.",
                 },
                 {
-                  title: "Microsoft 365 Setup & Troubleshooting",
-                  detail: "Outlook, Teams, Word, Excel, OneDrive — setup, login issues, and configuration.",
+                  title: "Virus Removal",
+                  detail: "We remove viruses and malware, then set up protection to help keep them out.",
                 },
                 {
-                  title: "OS Errors & System Issues",
-                  detail: "Blue screens, slow boot, Windows Update failures, system file corruption.",
+                  title: "Device Reset",
+                  detail: "A clean reinstall of your computer, ready to use again.",
                 },
                 {
-                  title: "App Crashes & Software Errors",
-                  detail: "Diagnose and resolve application errors, freezes, and compatibility issues.",
+                  title: "Backup, Hard Drive Included",
+                  detail: "We copy your files to a hard drive that is yours to keep. A drive up to 1TB is included in the price.",
                 },
                 {
-                  title: "Email Configuration",
-                  detail: "Setup and troubleshooting for Gmail, Outlook, and business email accounts.",
+                  title: "Wi-Fi Connection",
+                  detail: "We get your devices online and fix slow or dropping Wi-Fi.",
                 },
                 {
-                  title: "Driver & Hardware Issues",
-                  detail: "Missing or outdated drivers, device recognition errors, peripheral setup.",
+                  title: "Printer Reset",
+                  detail: "We reset your printer, reconnect it, and get it printing again.",
                 },
                 {
-                  title: "Security Audits",
-                  detail: "Review your security posture, update settings, and recommend improvements.",
-                },
-                {
-                  title: "PC / Laptop Full Reset",
-                  detail: "Clean Windows reinstall to remove malware, resolve persistent errors, and restore speed.",
+                  title: "Domain Purchase",
+                  detail: "We help you choose, buy, and set up a web address for your business. The first two years are included in the price.",
                 },
               ].map((item, i) => (
                 <motion.div
@@ -114,20 +109,26 @@ export default function Services() {
                 </motion.div>
               ))}
             </div>
+            <p className="text-gray-300 text-sm leading-relaxed max-w-2xl mt-8">
+              <span className="font-bold text-white">We also help with</span> Microsoft 365, email setup, login problems,
+              app crashes, Windows errors, drivers, slow computers, and security checks.
+            </p>
           </motion.div>
-        </div>
-      </section>
 
-      {/* 02 — On-Site Services */}
-      <section id="onsite" className="px-6 py-16 md:py-24 border-b border-green-900/30 scroll-mt-20">
-        <div className="max-w-4xl mx-auto">
-          <motion.div {...fadeUp}>
-            <span className="text-xs uppercase tracking-[0.4em] text-green-800 block mb-2">
-              On-Site Services
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              We Come to You
-            </h2>
+          <motion.div {...fadeUp} className="mt-14">
+            <h3 id="remote" className="text-lg md:text-xl font-bold text-white mb-3 scroll-mt-28">
+              Remote Support
+            </h3>
+            <p className="text-gray-300 text-sm leading-relaxed max-w-xl">
+              Secure remote sessions via Zoom, AnyDesk, or TeamViewer. We connect to your
+              device with your consent and resolve issues in real time.
+            </p>
+          </motion.div>
+
+          <motion.div {...fadeUp} className="mt-14">
+            <h3 id="onsite" className="text-lg md:text-xl font-bold text-white mb-3 scroll-mt-28">
+              On-Site Visits
+            </h3>
             <p className="text-gray-300 text-sm leading-relaxed max-w-xl mb-10">
               Home and office visits for hands-on setup, troubleshooting, and installs.
               All on-site appointments are scheduled in advance.
@@ -178,75 +179,7 @@ export default function Services() {
                 Walk-ins are available at an additional charge. Contact us to confirm availability.
               </p>
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 03 — Software & App Fixes */}
-      <section id="software" className="px-6 py-16 md:py-24 border-b border-green-900/30 scroll-mt-20">
-        <div className="max-w-4xl mx-auto">
-          <motion.div {...fadeUp}>
-            <span className="text-xs uppercase tracking-[0.4em] text-green-800 block mb-2">
-              Software &amp; App Fixes
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Common Issues We Resolve
-            </h2>
-            <p className="text-gray-300 text-sm leading-relaxed max-w-xl mb-10">
-              Available remotely or on-site for Windows and Mac. If your device is misbehaving,
-              we can diagnose and fix it.
-            </p>
-            <div className="space-y-0 mb-10">
-              {[
-                {
-                  title: "Virus & Malware",
-                  detail: "Detection, removal, and ongoing protection setup to keep your system clean.",
-                },
-                {
-                  title: "Microsoft 365",
-                  detail: "Login errors, licensing issues, sync problems, and full suite configuration.",
-                },
-                {
-                  title: "OS Errors",
-                  detail: "Blue screens, update failures, boot loops, corrupted system files.",
-                },
-                {
-                  title: "App Crashes",
-                  detail: "Repeated crashes, freezing, and software conflicts diagnosed and resolved.",
-                },
-                {
-                  title: "Login Issues",
-                  detail: "Account lockouts, password resets, Windows Hello, and two-factor authentication setup.",
-                },
-                {
-                  title: "Driver & Hardware Errors",
-                  detail: "Missing, outdated, or conflicting drivers reinstalled and configured.",
-                },
-                {
-                  title: "Performance Issues",
-                  detail: "Slow startup, high CPU/RAM usage, background bloatware removed.",
-                },
-                {
-                  title: "PC / Laptop Full Reset",
-                  detail: "Complete Windows reinstall — wipes the slate clean. Data backup included.",
-                },
-              ].map((item, i) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  className="flex flex-col sm:flex-row sm:gap-8 py-4 border-b border-green-900/20"
-                >
-                  <h3 className="text-xs font-bold text-white uppercase tracking-[0.15em] sm:w-56 shrink-0 mb-1 sm:mb-0">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">{item.detail}</p>
-                </motion.div>
-              ))}
-            </div>
-            <div className="border-l-2 border-green-900 pl-5">
+            <div className="border-l-2 border-green-900 pl-5 mt-5">
               <p className="text-gray-400 text-xs leading-relaxed">
                 <span className="text-green-400 font-bold">Software policy:</span> Sonoaac recommends software
                 but does not sell licenses directly. Software purchases are made by the client and are
@@ -257,7 +190,7 @@ export default function Services() {
         </div>
       </section>
 
-      {/* 04 — Device Setup */}
+      {/* 02 — Device Setup */}
       <section id="device-setup" className="px-6 py-16 md:py-24 border-b border-green-900/30 scroll-mt-20">
         <div className="max-w-4xl mx-auto">
           <motion.div {...fadeUp}>
@@ -313,14 +246,14 @@ export default function Services() {
             </div>
             <Link href="/my-tech">
               <button className="text-xs text-green-800 uppercase tracking-[0.2em] hover:text-green-400 transition-colors">
-                Need a device recommendation? → My Tech
+                Need a device recommendation? → Find a Device
               </button>
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* 05 — Business IT */}
+      {/* 03 — Business IT */}
       <section id="business" className="px-6 py-16 md:py-24 border-b border-green-900/30 scroll-mt-20">
         <div className="max-w-4xl mx-auto">
           <motion.div {...fadeUp}>
@@ -386,7 +319,7 @@ export default function Services() {
         </div>
       </section>
 
-      {/* 06 — Web Development */}
+      {/* 04 — Web Development */}
       <section id="web" className="px-6 py-16 md:py-24 border-b border-green-900/30 scroll-mt-20">
         <div className="max-w-4xl mx-auto">
           <motion.div {...fadeUp}>
@@ -470,7 +403,7 @@ export default function Services() {
               Ready to work together?
             </h2>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/contact">
+              <Link href="/book">
                 <button className="px-8 py-4 bg-green-400 text-black font-bold text-xs uppercase tracking-[0.2em] hover:bg-green-300 transition-colors w-full sm:w-auto">
                   Book Consultation
                 </button>

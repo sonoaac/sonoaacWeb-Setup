@@ -2,14 +2,14 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { Link } from "wouter";
-import { FAQ_SECTIONS, type FAQSection } from "@/pages/KnowledgeBase";
+import { TOPICS, type Topic } from "@/lib/kb";
 
-function FAQAccordion({ section }: { section: FAQSection }) {
+function FAQAccordion({ topic }: { topic: Topic }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <div className="space-y-0 border-t border-black/10">
-      {section.items.map((item, i) => (
+      {topic.articles.map((item, i) => (
         <div key={i} className="border-b border-black/10">
           <button
             onClick={() => setOpenIndex(openIndex === i ? null : i)}
@@ -31,7 +31,7 @@ function FAQAccordion({ section }: { section: FAQSection }) {
             <ChevronDown
               size={15}
               style={{
-                color: "#999",
+                color: "#666",
                 flexShrink: 0,
                 transform: openIndex === i ? "rotate(180deg)" : "rotate(0deg)",
                 transition: "transform 0.2s",
@@ -48,7 +48,7 @@ function FAQAccordion({ section }: { section: FAQSection }) {
                 className="overflow-hidden"
               >
                 {/* kb-mono wrapper strips all Tailwind color classes */}
-                <div className="pb-5 pt-1 kb-mono">{item.a}</div>
+                <div className="pb-5 pt-1 kb-mono">{item.body}</div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -59,8 +59,8 @@ function FAQAccordion({ section }: { section: FAQSection }) {
 }
 
 export default function HomeFAQ() {
-  const [activeSectionId, setActiveSectionId] = useState(FAQ_SECTIONS[0].id);
-  const activeSection = FAQ_SECTIONS.find((s) => s.id === activeSectionId)!;
+  const [activeSectionId, setActiveSectionId] = useState(TOPICS[0].slug);
+  const activeSection = TOPICS.find((s) => s.slug === activeSectionId)!;
 
   return (
     <section
@@ -76,7 +76,7 @@ export default function HomeFAQ() {
           transition={{ duration: 0.5 }}
           className="mb-10"
         >
-          <p className="section-label">Knowledge Base</p>
+          <p className="section-label">Help &amp; Answers</p>
           <h2
             style={{
               fontFamily: "'Times New Roman', serif",
@@ -103,12 +103,12 @@ export default function HomeFAQ() {
 
         {/* Section tabs */}
         <div className="flex flex-wrap gap-2 mb-8">
-          {FAQ_SECTIONS.map((section) => {
-            const active = section.id === activeSectionId;
+          {TOPICS.map((section) => {
+            const active = section.slug === activeSectionId;
             return (
               <button
-                key={section.id}
-                onClick={() => setActiveSectionId(section.id)}
+                key={section.slug}
+                onClick={() => setActiveSectionId(section.slug)}
                 style={{
                   fontFamily: "'Times New Roman', serif",
                   fontWeight: 800,
@@ -135,7 +135,7 @@ export default function HomeFAQ() {
                   }
                 }}
               >
-                {section.label}
+                {section.name}
               </button>
             );
           })}
@@ -148,7 +148,7 @@ export default function HomeFAQ() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
         >
-          <FAQAccordion section={activeSection} />
+          <FAQAccordion key={activeSectionId} topic={activeSection} />
         </motion.div>
 
         {/* Link to full KB */}
@@ -177,7 +177,7 @@ export default function HomeFAQ() {
                 (e.currentTarget as HTMLElement).style.color = "#000";
               }}
             >
-              Full Knowledge Base + Product Comparisons →
+              All help, answers, and device comparisons →
             </button>
           </Link>
         </div>

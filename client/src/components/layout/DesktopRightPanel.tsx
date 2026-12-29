@@ -71,7 +71,7 @@ export function DesktopRightPanel() {
             Contact
           </span>
           <p className="text-[10px] text-green-700 break-all">
-            contact@sonoaac.com
+            sonoaacsupport@gmail.com
           </p>
         </div>
       </div>

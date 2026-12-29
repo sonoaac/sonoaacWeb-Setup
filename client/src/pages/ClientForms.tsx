@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "wouter";
+import { usePageMeta } from "@/lib/page-meta";
 
 // ── Reusable primitives ───────────────────────────────────────────────────────
 
@@ -173,37 +175,38 @@ function toggle(arr: string[], val: string): string[] {
 const AGREEMENT_SECTIONS = [
   {
     title: "1. Privacy & Data Protection",
-    body: `All personal and business information collected through this form and during service delivery is handled with strict confidentiality. Sonoaac (SNC) will not sell, share, or distribute your information to third parties without your explicit written consent. Your data is used solely to deliver and improve the services you request.`,
+    body: `We use the information in this form only to reply to you and do the work you ask for. We don't sell it or use it for advertising. The companies that run our email, website, and booking calendar handle it for us, as our Privacy Policy explains. We don't share it with anyone else unless you ask us to or the law requires it. Please don't put passwords or card numbers in this form.`,
   },
   {
     title: "2. Employee Information Protection",
-    body: `The personal information of Sonoaac technicians and employees — including personal phone numbers, home addresses, personal email accounts, and any other private details — is strictly confidential and will not be disclosed to clients under any circumstances. All communication with Sonoaac staff must occur through official channels: sonoaacservices@gmail.com, 201-349-6917, or www.sonoaac.com. Clients agree not to solicit or contact employees directly outside of authorized business channels.`,
+    body: `The personal information of Sonoaac technicians and employees — including personal phone numbers, home addresses, personal email accounts, and any other private details — is strictly confidential and will not be disclosed to clients under any circumstances. All communication with Sonoaac staff must occur through official channels: sonoaacsupport@gmail.com, 862-423-8875, or www.sonoaac.com. Clients agree not to solicit or contact employees directly outside of authorized business channels.`,
   },
   {
     title: "3. Free Reschedule Guarantee",
     body: `If a Sonoaac technician is unable to fully resolve your issue during the initial service visit — through no fault of the client — you are entitled to one (1) complimentary follow-up appointment at no additional labor cost. This rescheduled visit will be coordinated at a mutually convenient time. There is no expense or penalty to the client for exercising this guarantee.`,
   },
   {
-    title: "4. Expense Disclaimer — Parts & Third-Party Costs",
-    body: `Sonoaac technicians and contractors are not personally or financially liable for the cost of hardware, replacement parts, software licenses, subscriptions, or any third-party services that may be required to complete your service request. All such costs will be clearly communicated to you before any purchase is made and will require your explicit approval. All expenses beyond agreed labor fees remain the financial responsibility of the client.`,
+    title: "4. Parts & Third-Party Costs",
+    body: `Hardware, replacement parts, software licenses, subscriptions, and other third-party costs are paid by the client. We tell you each cost first and buy nothing without your approval. Exceptions, included in our price: (a) when you order a backup, one hard drive of up to 1TB, which is yours to keep; and (b) when you order a domain purchase, the first two years of a standard-price domain. You pay for larger drives, premium-priced domains, and domain renewals after two years.`,
   },
   {
     title: "5. Limitation of Liability",
-    body: `Sonoaac's liability is strictly limited to the direct service fees agreed upon for the specific engagement. Sonoaac is not liable for indirect, incidental, or consequential losses — including but not limited to data loss, business interruption, or equipment damage — resulting from pre-existing conditions discovered during service or from circumstances beyond our reasonable control.`,
+    body: `To the extent New Jersey law allows, we aren't responsible for problems that were there before we started, for failures we didn't cause, or for files that weren't backed up. If we are responsible for a loss, the most we owe is the amount you paid for that service. These limits don't apply to harm caused by our gross negligence, fraud, or intentional acts, and they don't take away your rights under the New Jersey Consumer Fraud Act or any other right the law says can't be waived.`,
   },
   {
     title: "6. Your Rights as a Client",
-    body: `You have the right to access, correct, or request deletion of any personal data Sonoaac holds on your behalf at any time. You may withdraw consent for ongoing data use by contacting sonoaac@gmail.com. Nothing in this agreement limits any rights afforded to you under applicable state or federal law. This agreement is intended to protect both parties and ensure a transparent, professional service relationship.`,
+    body: `You can ask to see, correct, or delete the personal information we have about you by emailing sonoaacsupport@gmail.com. We may need to keep some records, such as invoices, when the law requires it. Nothing in this agreement takes away your rights under New Jersey or federal law.`,
   },
   {
     title: "7. Mutual Respect & Professional Conduct",
-    body: `Both Sonoaac and the client agree to maintain respectful, professional conduct throughout the service relationship. Sonoaac reserves the right to decline or discontinue service in cases of harassment, abuse, fraudulent representation, or violation of these terms. Clients who violate these terms forfeit any guarantees outlined in this agreement.`,
+    body: `Both sides agree to be respectful and honest. We may decline or stop service in cases of harassment, abuse, or fraud. If we do, you only pay for work already completed.`,
   },
 ];
 
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function ClientForms() {
+  usePageMeta({ title: "Client form", description: "Tell us about your business and what you need.", path: "/client-forms" });
   const [form, setForm] = useState<FormState>(INITIAL);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -232,7 +235,7 @@ export default function ClientForms() {
       if (!res.ok) throw new Error("Submission failed");
       setSubmitted(true);
     } catch {
-      setError("Something went wrong. Please email us at sonoaacservices@gmail.com.");
+      setError("Something went wrong. Please email us at sonoaacsupport@gmail.com.");
     } finally {
       setSubmitting(false);
     }
@@ -399,7 +402,7 @@ export default function ClientForms() {
               <CheckGroup cols={1} items={["Wi-Fi Setup / Optimization", "Wired Network Setup", "Router / Switch Installation", "Network Troubleshooting", "Guest Wi-Fi Setup", "VPN / Remote Access Setup"]} selected={form.network} onToggle={(v) => tog("network", v)} />
             </SubSection>
             <SubSection title="Hardware & Peripherals">
-              <CheckGroup cols={1} items={["Printer Setup & Installation", "Scanner Setup", "Multi-function Device Setup", "Monitor / Display Setup", "External Drive Setup", "POS System Setup", "Computer Hardware Upgrade", "Custom PC Build"]} selected={form.hardware} onToggle={(v) => tog("hardware", v)} />
+              <CheckGroup cols={1} items={["Printer Setup & Installation", "Scanner Setup", "Multi-function Device Setup", "Monitor / Display Setup", "External Drive Setup", "POS System Setup", "Computer Hardware Upgrade"]} selected={form.hardware} onToggle={(v) => tog("hardware", v)} />
             </SubSection>
             <SubSection title="Web & Digital Services">
               <CheckGroup cols={1} items={["Website Design (New)", "Website Redesign", "E-commerce Website", "Website Maintenance", "Search Engine Optimization (SEO)", "Domain & Hosting Setup", "Custom Web Application", "Website Security"]} selected={form.webDigital} onToggle={(v) => tog("webDigital", v)} />
@@ -573,9 +576,9 @@ export default function ClientForms() {
               <p className="text-xs font-bold text-green-600 uppercase tracking-wider mb-4">Key Protections Summary</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
-                  { icon: "🔒", title: "Your Privacy", desc: "Your information is never sold or shared with third parties." },
+                  { icon: "🔒", title: "Your Privacy", desc: "We never sell your information or use it for ads." },
                   { icon: "🔄", title: "Free Reschedule", desc: "If we can't resolve it on the first visit, we come back at no charge to you." },
-                  { icon: "💳", title: "No Surprise Costs", desc: "Parts & licenses are your responsibility, but always approved by you first." },
+                  { icon: "💳", title: "No Surprise Costs", desc: "You approve every cost first. A backup drive up to 1TB and two years of a domain are included with those services." },
                 ].map((item) => (
                   <div key={item.title}>
                     <p className="text-base mb-1">{item.icon}</p>
@@ -598,7 +601,8 @@ export default function ClientForms() {
                   {form.agreedToTerms && <span className="text-green-400 text-xs leading-none">✓</span>}
                 </span>
                 <span className="text-gray-300 text-sm leading-relaxed">
-                  I confirm that the above information is accurate. I have read and understand this service agreement, including the privacy policy, free reschedule guarantee, and expense disclaimer. I agree to the terms set forth by Sonoaac Technology Services.
+                  I confirm that the above information is accurate. I have read and understand this service agreement, including the free reschedule guarantee and who pays for parts, and the{" "}
+                  <Link href="/privacy" className="underline underline-offset-2 font-bold text-white">Privacy Policy</Link>. I agree to these terms.
                 </span>
               </label>
             </div>
