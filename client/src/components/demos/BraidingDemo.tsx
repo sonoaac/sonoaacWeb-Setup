@@ -1,147 +1,143 @@
-// This file is being removed as it is not referenced in the current setup.
-import { motion } from "framer-motion";
-import { Star, Calendar, Clock, MapPin, ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Booked, Choice, Frame, fullDay, openDays, PickTime, Step, type When } from "./booking-kit";
+
+const STYLES = [
+  { id: "box", name: "Box braids", from: 140, hours: 4, sample: 8 },
+  { id: "knotless", name: "Knotless braids", from: 170, hours: 5, sample: 17 },
+  { id: "twists", name: "Two-strand twists", from: 110, hours: 3, sample: 7 },
+  { id: "cornrows", name: "Cornrows", from: 70, hours: 2, sample: 11 },
+] as const;
+const LENGTHS = [{ name: "Shoulder", add: 0, hours: 0, px: 62 }, { name: "Mid-back", add: 30, hours: 1, px: 104 }, { name: "Waist", add: 60, hours: 2, px: 142 }];
+const SIZES = [{ name: "Large", add: 0, hours: 0, count: 9 }, { name: "Medium", add: 30, hours: 1, count: 13 }, { name: "Small", add: 70, hours: 2, count: 19 }];
+const COLORS = [{ name: "Black", hair: "#1d1416", shine: "#54403f" }, { name: "Brown", hair: "#4a2a1b", shine: "#8d5b3d" }, { name: "Honey", hair: "#9a5c1e", shine: "#dba04e" }, { name: "Burgundy", hair: "#58101f", shine: "#a83a4d" }];
+const STYLISTS = ["First available", "Amina", "Grace", "Leila"];
+const TIMES = ["9:00 AM", "10:30 AM", "12:00 PM", "1:30 PM", "3:00 PM"];
+const STARTS = [9, 10.5, 12, 13.5, 15];
+const CLOSES = 18;
+const DEPOSIT = 30;
+
+type StyleId = (typeof STYLES)[number]["id"];
+
+/** A head of hair seen from behind, drawn from the choices so it changes as you pick. */
+function Hair({ style, px, count, color, label, close }: { close?: boolean; style: StyleId; px: number; count: number; color: (typeof COLORS)[number]; label?: string }) {
+  const rows = style === "cornrows";
+  const n = rows ? Math.max(7, Math.round(count * 0.7)) : count;
+  const width = (rows ? 58 : 98) / n;
+  const strands = Array.from({ length: n }, (_, i) => {
+    const t = (i / (n - 1)) * 2 - 1; // -1 left edge, 1 right edge
+    const top = 88 + (1 - t * t) * 26;
+    const x0 = 100 + t * (rows ? 26 : 45);
+    const x1 = 100 + t * (rows ? 30 : 54);
+    const bottom = 118 + px - Math.abs(t) * 12;
+    const links = Math.round((bottom - top) / (width * 0.8));
+    return { t, x0, x1, top, bottom, links };
+  });
+  return (
+    <svg viewBox={close ? "36 14 128 172" : "0 0 200 270"} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <path d="M18 270c2-52 26-72 60-80h44c34 8 58 28 60 80z" fill="var(--top)" />
+      <path d="M82 128h36v54c0 16-36 16-36 0z" fill="#7a4a32" />
+      <ellipse cx="54" cy="92" rx="6" ry="12" fill="#7a4a32" /><ellipse cx="146" cy="92" rx="6" ry="12" fill="#7a4a32" />
+      <path d="M100 22c-31 0-47 24-47 56 0 34 19 62 47 62s47-28 47-62c0-32-16-56-47-56z" fill={color.hair} />
+      {/* The scalp pattern is what tells these styles apart. */}
+      <g fill="none" stroke="#a87455" strokeWidth={style === "box" ? 2.2 : style === "knotless" ? 0.7 : 1.5} opacity="0.85">
+        {rows
+          ? strands.slice(1).map((s, i) => { const t = (s.t + strands[i].t) / 2; return <path key={i} d={`M${100 + t * 12} 25C${100 + t * 62} 55 ${100 + t * 60} 95 ${100 + t * 27} 132`} />; })
+          : <>
+              {[46, 68, 90, 112].map((y, r) => { const w = [36, 44, 45, 36][r]; return <path key={y} d={`M${100 - w} ${y}q${w} 13 ${w * 2} 0`} />; })}
+              {[-0.66, -0.33, 0, 0.33, 0.66].map((t) => <path key={t} d={`M${100 + t * 26} 27C${100 + t * 60} 58 ${100 + t * 58} 95 ${100 + t * 34} 132`} />)}
+            </>}
+      </g>
+      {strands.map((s, i) => (
+        <g key={i}>
+          <path d={`M${s.x0} ${s.top}Q${s.x1} ${s.top + 20} ${s.x1} ${s.bottom}`} stroke={color.hair} strokeWidth={width * 0.94} strokeLinecap="round" fill="none" />
+          {Array.from({ length: s.links }, (_, k) => {
+            const p = (k + 0.5) / s.links;
+            const x = (1 - p) ** 2 * s.x0 + 2 * p * (1 - p) * s.x1 + p * p * s.x1;
+            const y = s.top + (s.bottom - s.top) * p;
+            const side = k % 2 ? 1 : -1;
+            const w = width * 0.36;
+            return style === "twists"
+              ? <path key={k} d={`M${x - w} ${y + w}q${w} ${-w * 0.4} ${w * 2} ${-w * 2}`} stroke={color.shine} strokeWidth={width * 0.24} strokeLinecap="round" fill="none" />
+              : <path key={k} d={`M${x + side * w} ${y - w}q${-side * w * 0.5} ${w * 1.5} ${-side * w * 1.3} ${w * 1.7}`} stroke={color.shine} strokeWidth={width * 0.15} strokeLinecap="round" fill="none" />;
+          })}
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 export function BraidingDemo() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  
-  const services = [
-    { name: "Box Braids", price: "$120+", time: "4-6 hrs" },
-    { name: "Knotless Braids", price: "$140+", time: "5-7 hrs" },
-    { name: "Cornrows", price: "$60+", time: "1-2 hrs" },
-    { name: "Twists", price: "$100+", time: "3-5 hrs" },
-  ];
+  const days = useMemo(openDays, []);
+  const [style, setStyle] = useState(0);
+  const [length, setLength] = useState(1);
+  const [size, setSize] = useState(1);
+  const [color, setColor] = useState(0);
+  const [stylist, setStylist] = useState(STYLISTS[0]);
+  const [picked, setWhen] = useState<When | null>(null);
+  const [booked, setBooked] = useState(false);
 
-  const braiddingImages = [
-    { src: "/images/braidinghairmock.jpg", alt: "Beautiful Braiding Work" },
-    { src: "/images/braidinghairmock1.jpg", alt: "Professional Styling" },
-  ];
-
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % braiddingImages.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + braiddingImages.length) % braiddingImages.length);
-  };
+  const s = STYLES[style], l = LENGTHS[length], z = SIZES[size], c = COLORS[color];
+  const price = s.from + l.add + z.add;
+  const hours = s.hours + l.hours + z.hours;
+  // A long style has to start early enough to finish before closing.
+  const fits = (time: string) => STARTS[TIMES.indexOf(time)] + hours <= CLOSES;
+  const when = picked && fits(picked.time) ? picked : null;
+  const what = `${s.name}, ${l.name.toLowerCase()}, ${z.name.toLowerCase()}, ${c.name.toLowerCase()}`;
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="flex items-center justify-center"
-    >
-      {/* iPhone Frame */}
-      <div className="relative drop-shadow-2xl" style={{ width: "320px", height: "620px" }}>
-        {/* Phone Bezel */}
-        <div className="absolute inset-0 bg-black rounded-[50px] shadow-2xl" style={{ padding: "14px" }}>
-          {/* Phone Screen */}
-          <div className="w-full h-full bg-white rounded-[40px] overflow-hidden flex flex-col border border-gray-200">
-            {/* Dynamic Island Notch */}
-            <div className="h-8 bg-black rounded-b-3xl mx-auto w-48 flex items-center justify-center">
-              <div className="w-12 h-6 bg-gray-800 rounded-full"></div>
+    <Frame kind="salon" address="crownbraidstudio.example">
+      <header className="sd-head">
+        <div><p className="sd-name">Crown Braid Studio</p><p>Braids, twists, and cornrows. By appointment.</p></div>
+        <p className="sd-open">Open Monday to Saturday, 9 to 6</p>
+      </header>
+
+      {booked && when ? (
+        <Booked
+          title="You're booked"
+          customer={`Crown Braid Studio: you're booked for ${s.name.toLowerCase()} on ${fullDay(days[when.day])} at ${when.time}. Please come with hair washed and dry. Reply C to change your time.`}
+          owner={[["New booking", what], ["When", `${fullDay(days[when.day])}, ${when.time}`], ["Stylist", stylist], ["Chair time", `About ${hours} hours`], ["Paid now", `$${DEPOSIT} deposit`], ["Due that day", `$${price - DEPOSIT}`]]}
+          again={() => { setBooked(false); setWhen(null); }}
+        />
+      ) : (
+        <div className="sd-grid">
+          <aside className="sd-side">
+            <div className="sd-look"><Hair style={s.id} px={l.px} count={z.count} color={c} label={`Drawing of ${what}`} /></div>
+            <div className="sd-sum">
+              <p>{what}</p>
+              <p className="sd-price">${price}<small>About {hours} hours</small></p>
+              <p>{when ? `${fullDay(days[when.day])} at ${when.time}` : "Pick a time to finish"}</p>
+              <button type="button" className="sd-main" disabled={!when} onClick={() => setBooked(true)}>Book with ${DEPOSIT} deposit</button>
+              <small>The deposit comes off your total.</small>
             </div>
-            
-            {/* Phone Content */}
-            <div className="flex-1 overflow-hidden flex flex-col bg-white">
-              {/* Logo Bar */}
-              <div className="bg-white px-4 py-2 flex items-center justify-center border-b border-gray-100">
-                <img src="/images/braidinghairmocklogo.png" alt="Sonoaac" className="h-6 w-auto" />
+          </aside>
+          <div className="sd-steps">
+            <Step n={1} title="Pick your style">
+              <div className="sd-styles">
+                {STYLES.map((x, i) => (
+                  <Choice key={x.id} on={style === i} onPick={() => setStyle(i)}>
+                    <Hair style={x.id} px={60} count={x.sample} color={c} close />
+                    <span><b>{x.name}</b><small>From ${x.from}</small></span>
+                  </Choice>
+                ))}
               </div>
-              
-              {/* Header */}
-              <div className="bg-gradient-to-r from-purple-900 via-purple-800 to-pink-600 text-white px-5 py-4 flex justify-between items-center flex-shrink-0">
-                <div>
-                  <h3 className="text-xl font-serif font-bold italic">Luxe Braids</h3>
-                  <p className="text-purple-100 text-xs uppercase tracking-widest mt-0.5">Premium Studio</p>
-                </div>
-                <motion.button 
-                  whileHover={{ scale: 1.05 }}
-                  className="bg-white text-purple-900 px-3 py-1.5 rounded-full text-xs font-bold hover:bg-purple-100 transition-all shadow-md"
-                >
-                  Book
-                </motion.button>
-              </div>
-
-              {/* Hero Image Carousel */}
-              <div className="relative h-40 bg-gradient-to-br from-purple-100 to-pink-50 overflow-hidden flex-shrink-0">
-                <motion.img 
-                  key={currentImageIndex}
-                  src={braiddingImages[currentImageIndex].src} 
-                  alt={braiddingImages[currentImageIndex].alt}
-                  initial={{ opacity: 0, scale: 1.05 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="w-full h-full object-cover" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-purple-900/70 via-purple-900/40 to-transparent flex items-end justify-between p-3">
-                  <motion.button
-                    whileHover={{ scale: 1.1 }}
-                    onClick={prevImage}
-                    className="bg-white/90 hover:bg-white text-purple-900 p-2 rounded-full transition-all shadow-lg backdrop-blur-sm"
-                  >
-                    <ChevronLeft size={16} />
-                  </motion.button>
-                  <div className="text-white flex flex-col items-center">
-                    <div className="flex items-center gap-1 text-yellow-300 mb-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={12} fill="currentColor" />
-                      ))}
-                    </div>
-                    <p className="font-semibold text-xs">"Best in town!"</p>
-                  </div>
-                  <motion.button
-                    whileHover={{ scale: 1.1 }}
-                    onClick={nextImage}
-                    className="bg-white/90 hover:bg-white text-purple-900 p-2 rounded-full transition-all shadow-lg backdrop-blur-sm"
-                  >
-                    <ChevronRight size={16} />
-                  </motion.button>
-                </div>
-              </div>
-
-              {/* Services List */}
-              <div className="p-4 overflow-y-auto flex-1">
-                <div className="flex items-center gap-2 text-purple-900 mb-4 font-bold text-sm">
-                  <div className="w-5 h-5 bg-purple-100 rounded-lg flex items-center justify-center">
-                    <Calendar size={14} className="text-purple-700" />
-                  </div>
-                  <span>Services</span>
-                </div>
-                
-                <div className="space-y-2">
-                  {services.map((s) => (
-                    <motion.div 
-                      key={s.name}
-                      whileHover={{ x: 4 }}
-                      className="flex items-center justify-between p-3 rounded-xl border border-purple-100 hover:border-purple-300 hover:bg-purple-50/50 transition-all cursor-pointer text-xs shadow-sm"
-                    >
-                      <div>
-                        <div className="font-semibold text-gray-900">{s.name}</div>
-                        <div className="flex items-center gap-1 text-gray-500 mt-1">
-                          <Clock size={10} /> {s.time}
-                        </div>
-                      </div>
-                      <div className="text-purple-700 font-bold text-sm">
-                        {s.price}
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Footer */}
-              <div className="px-4 py-3 border-t border-gray-100 flex items-center gap-2 text-xs text-gray-600">
-                <MapPin size={12} className="flex-shrink-0" />
-                <span>Downtown Studio</span>
-              </div>
-            </div>
+            </Step>
+            <Step n={2} title="Make it yours">
+              <p className="sd-label">Length</p>
+              <div className="sd-row">{LENGTHS.map((x, i) => <Choice key={x.name} on={length === i} onPick={() => setLength(i)}>{x.name}{x.add > 0 && <small>+${x.add}</small>}</Choice>)}</div>
+              <p className="sd-label">Braid size</p>
+              <div className="sd-row">{SIZES.map((x, i) => <Choice key={x.name} on={size === i} onPick={() => setSize(i)}>{x.name}{x.add > 0 && <small>+${x.add}</small>}</Choice>)}</div>
+              <p className="sd-label">Color</p>
+              <div className="sd-row">{COLORS.map((x, i) => <Choice key={x.name} on={color === i} onPick={() => setColor(i)}><i className="sd-dot" style={{ background: x.shine }} />{x.name}</Choice>)}</div>
+            </Step>
+            <Step n={3} title="Choose your stylist">
+              <div className="sd-row">{STYLISTS.map((x) => <Choice key={x} on={stylist === x} onPick={() => setStylist(x)}>{x}</Choice>)}</div>
+            </Step>
+            <Step n={4} title="Pick a time"><PickTime days={days} times={TIMES} value={when} onChange={setWhen} fits={fits} />
+              <p className="sd-hint sd-after">Your style takes about {hours} hours, so some later times are closed.</p>
+            </Step>
           </div>
         </div>
-      </div>
-    </motion.div>
+      )}
+    </Frame>
   );
 }

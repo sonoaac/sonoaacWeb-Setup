@@ -1,125 +1,120 @@
-// This file is being removed as it is not referenced in the current setup.
-import { motion } from "framer-motion";
-import { Wrench, Gauge, ShieldCheck, Phone, ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Booked, Choice, Frame, fullDay, openDays, PickTime, Step, type When } from "./booking-kit";
+
+/** x and y place the pin on the car drawing, in percent. */
+const JOBS = [
+  { id: "light", name: "Warning light is on", job: "Computer check", low: 90, high: 130, hours: 1, x: 63, y: 48 },
+  { id: "brakes", name: "Brakes squeak or grind", job: "Front brake pads", low: 180, high: 290, hours: 2, x: 77.3, y: 77 },
+  { id: "start", name: "Won't start", job: "Battery test and replacement", low: 160, high: 260, hours: 1, x: 91, y: 52 },
+  { id: "ac", name: "AC blows warm", job: "AC check and recharge", low: 150, high: 240, hours: 2, x: 49, y: 42 },
+  { id: "tires", name: "Tires are worn", job: "Four new tires, fitted", low: 420, high: 720, hours: 2, x: 23.8, y: 77 },
+  { id: "oil", name: "Due for an oil change", job: "Oil and filter change", low: 55, high: 95, hours: 1, x: 77, y: 48 },
+];
+const CARS = [{ name: "Car", more: 1 }, { name: "SUV", more: 1.12 }, { name: "Truck", more: 1.22 }];
+const PLANS = ["Drop it off", "Wait at the shop", "Need a tow"];
+const TIMES = ["7:30 AM", "8:30 AM", "10:00 AM", "1:00 PM", "3:00 PM"];
+const near5 = (n: number) => Math.round(n / 5) * 5;
+
+const BODY = [
+  "M22 118c0-16 8-22 34-26l26-4 34-32c6-5 12-7 22-7h74c11 0 18 3 26 10l30 30 62 9c26 4 38 12 38 30v14c0 5-3 8-8 8H30c-5 0-8-3-8-8z",
+  "M22 112c0-14 4-20 12-22l12-4 24-38c4-6 9-8 18-8h142c10 0 16 3 22 10l28 38 54 8c24 4 34 12 34 30v18c0 5-3 8-8 8H30c-5 0-8-3-8-8z",
+  "M18 96h134V54c0-7 4-11 11-11h52c10 0 16 3 22 10l24 36 66 9c26 4 41 12 41 32v14c0 5-3 8-8 8H26c-5 0-8-3-8-8z",
+];
+const GLASS = [
+  ["M100 86l26-24c4-3 7-4 13-4h28v28z", "M176 58h34c8 0 12 2 17 7l22 21h-73z"],
+  ["M66 84l17-28c2-4 5-6 11-6h62v34z", "M166 50h62c6 0 10 2 14 7l20 27h-96z"],
+  ["M163 88V60c0-4 2-6 6-6h12v34z", "M191 54h22c7 0 11 2 15 7l18 27h-55z"],
+];
+
+function Car({ type, picked, onPick }: { type: number; picked: string[]; onPick: (id: string) => void }) {
+  return (
+    <div className="sd-lot"><div className="sd-car">
+      <svg viewBox="0 0 370 190" aria-hidden="true">
+        <path d="M0 171h370" stroke="#8fa3b1" strokeWidth="2" />
+        <ellipse cx="184" cy="170" rx="160" ry="5" fill="#0b1b27" opacity="0.18" />
+        <path d={BODY[type]} fill="#1f6f9c" />
+        <path d="M24 122h330v8H24z" fill="#17567a" />
+        {GLASS[type].map((d) => <path key={d} d={d} fill="#d7ebf5" />)}
+        <path d="M171 60v88M254 96v46" stroke="#17567a" strokeWidth="2" />
+        <path d="M184 102h18M260 104h15" stroke="#d7ebf5" strokeWidth="4" strokeLinecap="round" />
+        <path d="M334 108l17 5v9l-19-2z" fill="#ffe28a" /><path d="M22 106h11v13H22z" fill="#d8392b" />
+        {[88, 286].map((x) => (
+          <g key={x}>
+            <circle cx={x} cy="146" r="29" fill="#0f2230" /><circle cx={x} cy="146" r="24" fill="#23333f" /><circle cx={x} cy="146" r="14" fill="#c9d4db" />
+            {[0, 72, 144, 216, 288].map((a) => <path key={a} d={`M${x} 146v-13`} stroke="#5b6c78" strokeWidth="4" transform={`rotate(${a} ${x} 146)`} />)}
+            <circle cx={x} cy="146" r="4" fill="#23333f" />
+          </g>
+        ))}
+      </svg>
+      {JOBS.map((j, i) => (
+        <button key={j.id} type="button" className="sd-pin" style={{ left: `${j.x}%`, top: `${j.y}%` }} aria-pressed={picked.includes(j.id)} aria-label={j.name} onClick={() => onPick(j.id)}>{i + 1}</button>
+      ))}
+    </div></div>
+  );
+}
 
 export function MechanicDemo() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const days = useMemo(openDays, []);
+  const [car, setCar] = useState(0);
+  const [picked, setPicked] = useState<string[]>(["brakes"]);
+  const [plan, setPlan] = useState(PLANS[0]);
+  const [when, setWhen] = useState<When | null>(null);
+  const [booked, setBooked] = useState(false);
 
-  const autoImages = [
-    { src: "/images/Autoservicingmock.jpg", alt: "Auto Service Center" },
-    { src: "/images/Autoservicingmock1.jpg", alt: "Professional Mechanics" },
-  ];
-
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % autoImages.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + autoImages.length) % autoImages.length);
-  };
+  const jobs = JOBS.filter((j) => picked.includes(j.id));
+  const cost = (n: number) => near5(n * CARS[car].more);
+  const low = jobs.reduce((n, j) => n + cost(j.low), 0);
+  const high = jobs.reduce((n, j) => n + cost(j.high), 0);
+  const hours = jobs.reduce((n, j) => n + j.hours, 0);
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const vehicle = CARS[car].name === "SUV" ? "SUV" : CARS[car].name.toLowerCase();
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.1 }}
-      className="flex items-center justify-center"
-    >
-      {/* iPad Frame */}
-      <div className="relative drop-shadow-2xl" style={{ width: "500px", height: "620px" }}>
-        {/* Tablet Bezel */}
-        <div className="absolute inset-0 bg-slate-800 rounded-[40px] shadow-2xl" style={{ padding: "16px" }}>
-          {/* Tablet Screen */}
-          <div className="w-full h-full bg-gradient-to-br from-slate-950 to-slate-900 rounded-[32px] overflow-hidden flex flex-col border border-gray-700">
-            {/* Logo Bar */}
-            <div className="bg-slate-950/80 px-7 py-3 flex items-center justify-center border-b border-slate-700">
-              <img src="/images/Autoservicingmocklogo.png" alt="Sonoaac" className="h-7 w-auto" />
-            </div>
-            
-            {/* Navigation */}
-            <div className="flex items-center justify-between px-7 py-5 border-b border-slate-700 flex-shrink-0 bg-slate-950/50">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-red-700 rounded-xl flex items-center justify-center text-white font-bold">
-                  <Wrench size={20} />
-                </div>
-                <div>
-                  <h2 className="text-red-500 font-black tracking-tighter text-lg">AUTO<span className="text-white">FIX</span></h2>
-                  <p className="text-slate-400 text-xs">Professional Service</p>
-                </div>
-              </div>
-              <div className="flex gap-4 text-xs font-bold text-slate-400">
-                <motion.span className="hover:text-red-500 cursor-pointer transition-colors">SERVICES</motion.span>
-                <motion.span className="hover:text-red-500 cursor-pointer transition-colors">ABOUT</motion.span>
-              </div>
-            </div>
+    <Frame kind="auto" address="ridgelineauto.example">
+      <header className="sd-head">
+        <div><p className="sd-name">Ridgeline Auto</p><p>See the price range before you book. No work starts until you say yes.</p></div>
+        <p className="sd-open">Open Monday to Saturday, 7:30 to 5:30</p>
+      </header>
 
-            {/* Hero Image Carousel */}
-            <div className="relative h-56 bg-gradient-to-br from-slate-700 to-slate-800 overflow-hidden flex-shrink-0">
-              <motion.img 
-                key={currentImageIndex}
-                src={autoImages[currentImageIndex].src}
-                alt={autoImages[currentImageIndex].alt}
-                initial={{ opacity: 0, scale: 1.05 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
-                className="w-full h-full object-cover opacity-75" 
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/70 to-transparent flex items-center justify-between px-5">
-                <motion.button
-                  whileHover={{ scale: 1.1 }}
-                  onClick={prevImage}
-                  className="bg-red-600/90 hover:bg-red-600 text-white p-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
-                >
-                  <ChevronLeft size={20} />
-                </motion.button>
-                
-                <div className="text-white text-center">
-                  <motion.h2 
-                    className="text-2xl font-black italic mb-3 drop-shadow-lg"
-                  >
-                    FULL SERVICE<br /><span className="text-red-500">REPAIR</span>
-                  </motion.h2>
-                  <motion.button 
-                    whileHover={{ scale: 1.05 }}
-                    className="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 text-xs font-bold uppercase rounded-lg skew-x-[-10deg] transition-all shadow-lg"
-                  >
-                    <span className="skew-x-[10deg] block">Get Estimate</span>
-                  </motion.button>
-                </div>
-                
-                <motion.button
-                  whileHover={{ scale: 1.1 }}
-                  onClick={nextImage}
-                  className="bg-red-600/90 hover:bg-red-600 text-white p-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
-                >
-                  <ChevronRight size={20} />
-                </motion.button>
-              </div>
-            </div>
-
-            {/* Services Grid */}
-            <div className="p-6 grid grid-cols-2 gap-4 flex-1 overflow-y-auto">
-              {[
-                { icon: Gauge, label: "Diagnostics", color: "text-blue-400", bg: "from-blue-500/10 to-blue-600/5" },
-                { icon: Wrench, label: "Repairs", color: "text-red-400", bg: "from-red-500/10 to-red-600/5" },
-                { icon: ShieldCheck, label: "Inspection", color: "text-green-400", bg: "from-green-500/10 to-green-600/5" },
-                { icon: Phone, label: "Emergency", color: "text-yellow-400", bg: "from-yellow-500/10 to-yellow-600/5" }
-              ].map((item) => (
-                <motion.div 
-                  key={item.label}
-                  whileHover={{ y: -4 }}
-                  className={`bg-gradient-to-br ${item.bg} p-5 rounded-xl border border-slate-700 hover:border-slate-600 hover:bg-slate-800/50 transition-all cursor-pointer flex flex-col items-center gap-3 text-center shadow-md`}
-                >
-                  <item.icon className={`w-8 h-8 ${item.color}`} />
-                  <span className="text-xs font-bold tracking-wide text-slate-200">{item.label}</span>
-                </motion.div>
-              ))}
-            </div>
+      {booked && when ? (
+        <Booked
+          title="Your spot is saved"
+          customer={`Ridgeline Auto: see you ${fullDay(days[when.day])} at ${when.time}. Your estimate is $${low} to $${high}. We'll text you photos and a final price before we start.`}
+          owner={[["New job", jobs.map((j) => j.job).join(", ")], ["Vehicle", CARS[car].name], ["When", `${fullDay(days[when.day])}, ${when.time}`], ["Plan", plan], ["Bay time", `About ${hours} ${hours === 1 ? "hour" : "hours"}`], ["Estimate given", `$${low} to $${high}`]]}
+          again={() => { setBooked(false); setWhen(null); }}
+        />
+      ) : (
+        <div className="sd-grid">
+          <div className="sd-steps">
+            <Step n={1} title="What do you drive?">
+              <div className="sd-row">{CARS.map((x, i) => <Choice key={x.name} on={car === i} onPick={() => setCar(i)}>{x.name}</Choice>)}</div>
+            </Step>
+            <Step n={2} title="What's going on with it?">
+              <p className="sd-hint">Tap a number on the {vehicle}, or pick from the list. Choose as many as you need.</p>
+              <Car type={car} picked={picked} onPick={toggle} />
+              <div className="sd-jobs">{JOBS.map((j, i) => <Choice key={j.id} on={picked.includes(j.id)} onPick={() => toggle(j.id)}><i>{i + 1}</i>{j.name}</Choice>)}</div>
+            </Step>
+            <Step n={3} title="How will you get here?">
+              <div className="sd-row">{PLANS.map((x) => <Choice key={x} on={plan === x} onPick={() => setPlan(x)}>{x}</Choice>)}</div>
+            </Step>
+            <Step n={4} title="Pick a time"><PickTime days={days} times={TIMES} value={when} onChange={setWhen} /></Step>
           </div>
+          <aside className="sd-side">
+            <div className="sd-sum">
+              <p className="sd-label">Your estimate</p>
+              {jobs.length === 0 ? <p>Pick a problem to see a price.</p> : (
+                <>
+                  <ul>{jobs.map((j) => <li key={j.id}><span>{j.job}</span><b>${cost(j.low)} to ${cost(j.high)}</b></li>)}</ul>
+                  <p className="sd-price">${low} to ${high}<small>About {hours} {hours === 1 ? "hour" : "hours"} of work</small></p>
+                </>
+              )}
+              <p>{when ? `${fullDay(days[when.day])} at ${when.time}` : "Pick a time to finish"}</p>
+              <button type="button" className="sd-main" disabled={!when || jobs.length === 0} onClick={() => setBooked(true)}>Save my spot</button>
+              <small>You pay nothing today.</small>
+            </div>
+          </aside>
         </div>
-      </div>
-    </motion.div>
+      )}
+    </Frame>
   );
 }

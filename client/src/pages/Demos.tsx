@@ -1,100 +1,43 @@
-import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { PAGES, usePageMeta } from "@/lib/page-meta";
 import { BraidingDemo } from "@/components/demos/BraidingDemo";
 import { MechanicDemo } from "@/components/demos/MechanicDemo";
+import { PAGES, usePageMeta } from "@/lib/page-meta";
 
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 } as any,
-  viewport: { once: true },
-  transition: { duration: 0.5 },
-};
-
-interface Demo {
-  id: string;
-  industry: string;
-  title: string;
-  blurb: string;
-  Component: () => JSX.Element;
-}
-
-// Add new demos here — each renders in its own section.
-const DEMOS: Demo[] = [
-  {
-    id: "salon",
-    industry: "Beauty / Salon",
-    title: "Salon Booking Flow",
-    blurb:
-      "Pick a style, see pricing, and book an appointment slot — the kind of booking flow a braiding or hair salon needs on its site.",
-    Component: BraidingDemo,
-  },
-  {
-    id: "auto",
-    industry: "Automotive",
-    title: "Auto Service Menu",
-    blurb:
-      "A service menu with clear pricing and a quote request, built for an auto repair shop.",
-    Component: MechanicDemo,
-  },
+// Sample businesses, not real clients. Nothing typed or picked in a demo is sent or saved.
+const DEMOS = [
+  { id: "salon", title: "Braiding salon", blurb: "Clients pick a style, watch it change, see the price, and book with a deposit.", Component: BraidingDemo },
+  { id: "auto", title: "Auto repair shop", blurb: "Drivers tap what's wrong, see a price range, and save a drop-off time.", Component: MechanicDemo },
 ];
 
 export default function Demos() {
   usePageMeta(PAGES.demos);
   return (
     <div className="min-h-screen bg-black">
-      <section className="px-6 pt-20 md:pt-28 pb-10 border-b border-green-900/30">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="text-xs uppercase tracking-[0.4em] text-green-800 block mb-4">Live Demos</span>
-            <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">See It In Action</h1>
-            <p className="text-gray-300 text-sm leading-relaxed max-w-xl">
-              Tap around these examples. They show the kind of thing we build into a small business website.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+        <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">Try a website we can build you</h1>
+        <p className="text-gray-300 text-lg max-w-2xl mb-4">
+          These are sample businesses, so go ahead and book something. Nothing you pick is sent, saved, or charged.
+        </p>
+        <nav aria-label="Demos" className="demo-jump">
+          {DEMOS.map((d) => <a key={d.id} href={`#${d.id}`}>{d.title}</a>)}
+        </nav>
 
-      {DEMOS.map((demo) => {
-        const Comp = demo.Component;
-        return (
-          <section key={demo.id} className="px-6 py-14 md:py-20 border-b border-green-900/30">
-            <div className="max-w-4xl mx-auto">
-              <motion.div {...fadeUp}>
-                <span className="text-xs uppercase tracking-[0.4em] text-green-800 block mb-2">
-                  {demo.industry}
-                </span>
-                <h2 className="text-xl md:text-2xl font-bold text-white mb-3">{demo.title}</h2>
-                <p className="text-gray-400 text-sm leading-relaxed max-w-xl mb-8">{demo.blurb}</p>
-                <div className="site-demo"><Comp /></div>
-              </motion.div>
-            </div>
+        {DEMOS.map(({ id, title, blurb, Component }) => (
+          <section key={id} id={id} className="pt-10 scroll-mt-32">
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-1">{title}</h2>
+            <p className="text-gray-300 text-lg mb-5">{blurb}</p>
+            <Component />
           </section>
-        );
-      })}
+        ))}
 
-      <section className="px-6 py-16 md:py-24">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div {...fadeUp}>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Want one built for your business?
-            </h2>
-            <p className="text-gray-400 text-sm mb-8 max-w-lg mx-auto">
-              Tell us your industry and what customers need to do on your site, and we'll
-              build it in.
-            </p>
-            <Link href="/book?service=web">
-              <button className="px-8 py-4 bg-green-400 text-black font-bold text-xs uppercase tracking-[0.2em] hover:bg-green-300 transition-colors">
-                Book a website talk
-              </button>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+        <section className="pt-14 pb-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">Want one for your business?</h2>
+          <p className="text-gray-300 text-lg max-w-2xl mb-5">
+            Websites start at $499 for five pages. Online booking like this is an add-on, and we give you the price before we start.
+          </p>
+          <Link href="/book?service=web" className="demo-book">Book a website talk</Link>
+        </section>
+      </div>
     </div>
   );
 }
