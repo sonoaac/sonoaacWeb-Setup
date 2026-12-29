@@ -161,7 +161,7 @@ const ABOUT: Entry[] = [
   {
     id: "book",
     says: ["book an appointment", "make an appointment", "schedule a visit", "how do i book", "i want to book", "i need someone to come", "sign me up", "set a time"],
-    reply: { text: "You can book online in three short steps: pick a service, tell us the problem, and choose a time. Or just call or text and we'll book it for you.", book: "it-support", contact: true },
+    reply: { text: "You can book online in three short steps: pick a service, tell us the problem, and tell us what day works. We'll contact you to confirm the exact time. Or just call or text and we'll book it for you.", book: "it-support", contact: true },
   },
   {
     id: "hours",
@@ -176,7 +176,7 @@ const ABOUT: Entry[] = [
   {
     id: "reschedule",
     says: ["cancel my appointment", "reschedule my appointment", "change my booking", "i can't make my appointment", "move my appointment"],
-    reply: { text: "Use the link in your confirmation email to reschedule or cancel, or call or text us and we'll do it for you.", contact: true },
+    reply: { text: "Call or text us and we'll change or cancel it for you.", contact: true },
   },
   {
     id: "payment",

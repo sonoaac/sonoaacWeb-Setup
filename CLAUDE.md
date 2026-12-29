@@ -72,7 +72,7 @@ Base font size is `clamp(17px, 1.1vw + 14px, 20px)` on `<html>`, so all Tailwind
 | `/services` | `Services` |
 | `/my-tech` | `MyTech` |
 | `/contact` | `Contact` |
-| `/book` | `Book` (3-step booking, Calendly) |
+| `/book` | `Book` (3-step booking request, emailed through `/api/contact`) |
 | `/knowledge-base` | `KnowledgeBase` |
 | `/service-agreement` | `ServiceAgreement` |
 
@@ -129,4 +129,4 @@ Copy `.env.example` to `.env`:
 
 - Answers live in `client/src/lib/kb/answers.tsx`; topics, slugs, short answers and search in `client/src/lib/kb/index.ts`. A question must match in both files.
 - `script/prerender.ts` runs in the build and writes HTML per page plus `sitemap.xml`. Add new public pages to `PAGES` in `client/src/lib/page-meta.ts`.
-- No tracking: no analytics, outside fonts, hotlinked images, cookies or browser storage. Calendly loads only after the visitor says yes. `vercel.json` headers block other hosts. If this changes, update `client/src/pages/Privacy.tsx`.
+- No tracking: no analytics, outside fonts, hotlinked images, cookies or browser storage. `vercel.json` headers block other hosts. If this changes, update `client/src/pages/Privacy.tsx`.

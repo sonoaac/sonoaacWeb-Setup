@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
-import { CALENDLY_EVENT_URL, loadCalendly } from "@/lib/calendly";
+import { useSubmitContact } from "@/hooks/use-contact";
 import { PAGES, usePageMeta } from "@/lib/page-meta";
 
 const SERVICES = [
@@ -15,6 +15,21 @@ type Place = "remote" | "onsite";
 type Step = 1 | 2 | 3 | 4;
 
 const STEP_NAMES = ["Service", "Details", "Time"];
+
+const DAY_PARTS = ["Morning", "Afternoon", "Evening"];
+
+/** The next ten days, starting tomorrow. */
+function nextDays() {
+  const now = new Date();
+  return Array.from({ length: 10 }, (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + i + 1));
+}
+const longDay = (d: Date) => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+
+const pickStyle = (on: boolean) => ({
+  borderColor: on ? "#000" : "#ccc",
+  boxShadow: on ? "inset 0 0 0 1px #000" : "none",
+  background: on ? "#d8efe0" : "#fff",
+});
 
 const labelClass = "block text-xs font-bold text-green-500 uppercase tracking-[0.2em] mb-2";
 const inputClass =
@@ -35,12 +50,13 @@ export default function Book() {
   const [address, setAddress] = useState({ street: "", unit: "", city: "", zip: "" });
   const [issue, setIssue] = useState("");
   const [error, setError] = useState("");
-  // Calendly sets its own cookies, so it only loads after a yes. The answer is never saved.
-  const [calendarAllowed, setCalendarAllowed] = useState(false);
-  const [calendarFailed, setCalendarFailed] = useState(false);
+  const days = useMemo(nextDays, []);
+  const [day, setDay] = useState<number | null>(null);
+  const [dayPart, setDayPart] = useState("");
+  const [person, setPerson] = useState({ name: "", email: "", phone: "" });
+  const send = useSubmitContact({ quiet: true });
 
   const topRef = useRef<HTMLDivElement>(null);
-  const calendarRef = useRef<HTMLDivElement>(null);
 
   const service = SERVICES.find((s) => s.id === serviceId);
   const isOnSite = !!service?.onSite && place === "onsite";
@@ -49,16 +65,6 @@ export default function Book() {
   const unit = address.unit.trim();
   const area = [address.city.trim(), address.zip.trim()].filter(Boolean).join(" ");
   const fullAddress = [street, unit, area].filter(Boolean).join(", ");
-
-  const summary = service
-    ? [
-        `${service.name} (starts at ${service.price})`,
-        service.onSite ? (isOnSite ? `On site: ${fullAddress}` : "Remote") : null,
-        issue.trim(),
-      ].filter(Boolean).join(" | ")
-    : "";
-  // a1 = the first question on the Calendly event. The widget's own prefill option drops it.
-  const calendarUrl = `${CALENDLY_EVENT_URL}?a1=${encodeURIComponent(summary)}`;
 
   const goTo = (next: Step) => {
     setError("");
@@ -73,40 +79,38 @@ export default function Book() {
     goTo(3);
   };
 
-  // Show the calendar, with the customer's answers already filled in.
-  useEffect(() => {
-    if (step !== 3 || !calendarAllowed) return;
-    let cancelled = false;
-    setCalendarFailed(false);
-    loadCalendly()
-      .then(() => {
-        const el = calendarRef.current;
-        if (cancelled || !el || !window.Calendly) return;
-        el.innerHTML = "";
-        window.Calendly.initInlineWidget({
-          url: calendarUrl, // keeps Calendly's own cookie choices visible
-          parentElement: el,
-        });
-      })
-      .catch(() => !cancelled && setCalendarFailed(true));
-    return () => { cancelled = true; };
-  }, [step, calendarUrl, calendarAllowed]);
+  const when = day === null ? "" : `${longDay(days[day])}, ${dayPart.toLowerCase()}`;
 
-  // Calendly tells the page when a booking goes through.
-  useEffect(() => {
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin === "https://calendly.com" && e.data?.event === "calendly.event_scheduled") goTo(4);
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, []);
+  const sendRequest = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!service || send.isPending) return;
+    const name = person.name.trim(), email = person.email.trim(), phone = person.phone.trim();
+    if (day === null) return setError("Please pick a day.");
+    if (!dayPart) return setError("Please pick morning, afternoon, or evening.");
+    if (!name) return setError("Please enter your name.");
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setError("Please check your email address so we can reply.");
+    setError("");
+    const message = [
+      "BOOKING REQUEST",
+      `Service: ${service.name} (starts at ${service.price})`,
+      `When: ${when}`,
+      service.onSite ? `Where: ${isOnSite ? `On site, ${fullAddress}` : "Remote"}` : null,
+      phone ? `Phone: ${phone}` : null,
+      "",
+      issue.trim(),
+    ].filter((line) => line !== null).join("\n");
+    send.mutate({ name, email, message }, {
+      onSuccess: () => goTo(4),
+      onError: () => setError("Your request didn't send. Please call or text (862) 423-8875 and we'll book you."),
+    });
+  };
 
   return (
     <div className="min-h-screen bg-black">
       <section className="px-6 py-10 md:py-16">
         <div ref={topRef} className="max-w-4xl mx-auto scroll-mt-28">
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-            {step === 4 ? "You're Booked." : "Book an Appointment"}
+            {step === 4 ? "We Got Your Request." : "Book an Appointment"}
           </h1>
           <p className="text-gray-300 text-sm mb-8">
             {step === 4 ? "Need to change something? " : "Rather talk to someone? "}
@@ -256,46 +260,85 @@ export default function Book() {
                   Change details
                 </button>
               </p>
-              {!calendarAllowed ? (
-                <div className="border-2 border-black p-6 md:p-8 max-w-2xl">
-                  <h3 className="text-lg font-bold text-white mb-3">Is it OK to load the calendar?</h3>
-                  <p className="text-gray-300 text-base mb-3">
-                    The calendar is run by Calendly. It uses cookies and will receive your IP address and the details you just entered.
-                    Our own site doesn't track you.
-                  </p>
-                  <p className="text-gray-300 text-base mb-6">
-                    By booking, you agree to our{" "}
-                    <Link href="/service-agreement" className="underline underline-offset-2 font-bold text-white">Service Agreement</Link>. See our{" "}
-                    <Link href="/privacy" className="underline underline-offset-2 font-bold text-white">Privacy Policy</Link>.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <button type="button" onClick={() => setCalendarAllowed(true)} className={primaryClass}>Yes, Show Calendar</button>
-                    <a href="sms:+18624238875" className={backClass + " text-center"}>No, Text Us Instead</a>
+              <form onSubmit={sendRequest} noValidate className="max-w-2xl space-y-7">
+                <fieldset>
+                  <legend className={labelClass}>Which day?</legend>
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                    {days.map((d, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        aria-pressed={day === i}
+                        onClick={() => { setDay(i); setError(""); }}
+                        className="min-h-[60px] border text-base text-white"
+                        style={pickStyle(day === i)}
+                      >
+                        <span className="block font-bold">{d.toLocaleDateString("en-US", { weekday: "long" })}</span>
+                        {d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                      </button>
+                    ))}
                   </div>
-                </div>
-              ) : calendarFailed ? (
-                <div className="border border-green-900 p-6">
-                  <p className="text-white text-sm mb-4">The calendar didn't load. You can open it in a new tab, or call or text us.</p>
-                  <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className={primaryClass + " inline-block text-center"}>
-                    Open the Calendar
-                  </a>
-                </div>
-              ) : (
-                <>
-                <p className="text-white text-base mb-4">
-                  Calendar not working?{" "}
-                  <a href="sms:+18624238875" className="font-bold underline underline-offset-2">Text</a> or{" "}
-                  <a href="tel:+18624238875" className="font-bold underline underline-offset-2">call (862) 423-8875</a> and we'll book you.
+                </fieldset>
+                <fieldset>
+                  <legend className={labelClass}>What time of day?</legend>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {DAY_PARTS.map((part) => (
+                      <button
+                        key={part}
+                        type="button"
+                        aria-pressed={dayPart === part}
+                        onClick={() => { setDayPart(part); setError(""); }}
+                        className="min-h-[52px] border text-base font-bold text-white"
+                        style={pickStyle(dayPart === part)}
+                      >
+                        {part}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset className="space-y-4">
+                  <legend className={labelClass}>How do we reach you?</legend>
+                  {([
+                    ["name", "Your name", "text", "name", 100],
+                    ["email", "Email", "email", "email", 200],
+                    ["phone", "Phone (optional)", "tel", "tel", 30],
+                  ] as const).map(([field, label, type, autoComplete, maxLength]) => (
+                    <div key={field}>
+                      <label htmlFor={`book-${field}`} className="block text-base text-white mb-1">{label}</label>
+                      <input
+                        id={`book-${field}`}
+                        type={type}
+                        value={person[field]}
+                        onChange={(e) => { const { value } = e.target; setPerson((prev) => ({ ...prev, [field]: value })); setError(""); }}
+                        autoComplete={autoComplete}
+                        maxLength={maxLength}
+                        className={inputClass}
+                      />
+                    </div>
+                  ))}
+                </fieldset>
+
+                <p className="text-gray-300 text-base">
+                  We'll reply to confirm the exact time. By sending this, you agree to our{" "}
+                  <Link href="/service-agreement" className="underline underline-offset-2 font-bold text-white">Service Agreement</Link>. See our{" "}
+                  <Link href="/privacy" className="underline underline-offset-2 font-bold text-white">Privacy Policy</Link>.
                 </p>
-                <div ref={calendarRef} className="w-full" style={{ minWidth: "280px", height: "1000px" }} />
-                </>
-              )}
+
+                {error && <p role="alert" className="text-red-500 text-base font-bold">{error}</p>}
+
+                <div className="flex flex-col-reverse sm:flex-row gap-3">
+                  <button type="button" onClick={() => goTo(2)} className={backClass}>Back</button>
+                  <button type="submit" disabled={send.isPending} className={primaryClass}>
+                    {send.isPending ? "Sending..." : "Send My Request"}
+                  </button>
+                </div>
+              </form>
             </>
           )}
 
           {step === 4 && (
             <div className="border border-green-900 p-6 md:p-8 max-w-2xl">
-              <p className="text-white text-base mb-3">Check your email for the confirmation and the link to reschedule or cancel.</p>
+              <p className="text-white text-base mb-3">You asked for {when}. We'll contact you to confirm the exact time. Your appointment isn't set until we do.</p>
               {isOnSite && <p className="text-gray-300 text-sm mb-3">We'll contact you before the visit to confirm your address.</p>}
               <p className="text-gray-300 text-sm mb-6">
                 Please read the{" "}

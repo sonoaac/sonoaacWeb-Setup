@@ -72,7 +72,7 @@ Base font size is `clamp(17px, 1.1vw + 14px, 20px)` on `<html>`, so all Tailwind
 | `/services` | `Services` |
 | `/my-tech` | `MyTech` |
 | `/contact` | `Contact` |
-| `/book` | `Book` (3-step booking, Calendly) |
+| `/book` | `Book` (3-step booking request, emailed through `/api/contact`) |
 | `/knowledge-base` | `KnowledgeBase` |
 | `/service-agreement` | `ServiceAgreement` |
 

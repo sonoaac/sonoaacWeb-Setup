@@ -18,7 +18,7 @@ export default function Privacy() {
           <p>Only what you type and send:</p>
           <ul className="list-disc pl-5 space-y-2">
             <li><strong>Messages and requests:</strong> your name, email, phone number if you add it, and what you write.</li>
-            <li><strong>Bookings:</strong> your name, email, the service you picked, what you need help with, and your address if you want a visit.</li>
+            <li><strong>Bookings:</strong> your name, email, phone number if you add it, the service and time you picked, what you need help with, and your address if you want a visit.</li>
             <li><strong>Client forms:</strong> the business and contact details you fill in.</li>
           </ul>
           <p>Please don't send passwords, card numbers, or Social Security numbers through this site.</p>
@@ -30,8 +30,6 @@ export default function Privacy() {
 
         <LegalSection num="03" title="Cookies and tracking">
           <p>Our site doesn't set cookies or save anything in your browser. We don't use tracking pixels, and we don't build a profile of you.</p>
-          <p>The booking calendar is the one exception. It belongs to Calendly, which uses its own cookies. It never loads until you say yes, and we ask every time because we don't save your answer. You can always book by phone or text instead.</p>
-          <p>To clear cookies Calendly has already set, delete the cookies for calendly.com in your browser settings.</p>
           <p>Because we don't track anyone, the site works the same whether or not your browser sends a Do Not Track or Global Privacy Control signal.</p>
         </LegalSection>
 
@@ -43,7 +41,6 @@ export default function Privacy() {
           <ul className="list-disc pl-5 space-y-2">
             <li><strong>Vercel</strong> hosts this website.</li>
             <li><strong>Google (Gmail)</strong> delivers and stores our email.</li>
-            <li><strong>Calendly</strong> runs the booking calendar, if you choose to use it.</li>
           </ul>
           <p>Each has its own privacy policy. We don't share your information with anyone else unless you ask us to or the law requires it.</p>
         </LegalSection>

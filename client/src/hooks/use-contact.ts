@@ -3,7 +3,8 @@ import { api } from "@shared/routes";
 import { type InsertContactSubmission } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 
-export function useSubmitContact() {
+/** quiet: the page shows its own result, so skip the pop-up. */
+export function useSubmitContact({ quiet = false } = {}) {
   const { toast } = useToast();
 
   return useMutation({
@@ -25,12 +26,14 @@ export function useSubmitContact() {
       return api.contact.create.responses[201].parse(await res.json());
     },
     onSuccess: () => {
+      if (quiet) return;
       toast({
         title: "Message Sent",
         description: "Thanks for reaching out! We'll be in touch soon.",
       });
     },
     onError: (error) => {
+      if (quiet) return;
       toast({
         title: "Error",
         description: error.message,
