@@ -1,38 +1,11 @@
-import { drizzle } from "drizzle-orm/node-postgres";
-import pg from "pg";
-import * as schema from "@shared/schema";
+// Database is intentionally disabled.
+//
+// The app runs fully DB-less: `server/storage.ts` returns stub data whenever
+// `db` is null, so PC-parts, quotes, and tickets are non-persistent. This keeps
+// deploys independent of any Postgres / storage integration. To re-enable,
+// restore a Pool here from `process.env.DATABASE_URL` and run `npm run db:push`.
 
-const { Pool } = pg;
-
-let pool: pg.Pool | null = null;
-let db: any = null;
-
-if (process.env.DATABASE_URL) {
-  pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  db = drizzle(pool, { schema });
-} else {
-  console.warn("DATABASE_URL not set. Running in development mode without database.");
-  // Mock db for development
-  db = null;
-}
-
-/**
- * Local dev only: if DATABASE_URL is set but the database can't be reached,
- * fall back to the no-database mode instead of crashing the server.
- * In production a bad connection still fails loudly.
- */
-export async function fallBackIfDbUnreachable() {
-  if (!pool || process.env.NODE_ENV === "production") return;
-  try {
-    await pool.query("select 1");
-  } catch (err) {
-    console.warn(
-      `Database not reachable (${(err as Error).message}). Running without a database: nothing will be saved.`,
-    );
-    await pool.end().catch(() => {});
-    pool = null;
-    db = null;
-  }
-}
+const pool: any = null;
+const db: any = null;
 
 export { pool, db };

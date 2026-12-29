@@ -5,7 +5,7 @@ import { PAGES, usePageMeta } from "@/lib/page-meta";
 
 const SERVICES = [
   { id: "it-support",      name: "IT Support",      price: "$99",  detail: "Virus check and removal, resets, backup with hard drive included, Wi-Fi, printers, domains", onSite: true  },
-  { id: "device-matching", name: "Device Matching", price: "$199", detail: "The right device, setup, and malware protection. One-year limited warranty when you buy it through us.", onSite: true  },
+  { id: "device-matching", name: "Device Matching", price: "$199", detail: "The right device, setup, and malware protection.", onSite: true  },
   { id: "business-it",     name: "Business IT",     price: "$129", detail: "Email, networks, and small teams",             onSite: true  },
   { id: "web",             name: "Web Development", price: "$499", detail: "A custom website for your business",           onSite: false },
 ] as const;

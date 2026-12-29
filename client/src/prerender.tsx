@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Route, Router, Switch } from "wouter";
 import KnowledgeBase from "@/pages/KnowledgeBase";
 import CompareDevices from "@/pages/CompareDevices";
-import Warranty from "@/pages/Warranty";
 import Privacy from "@/pages/Privacy";
 import { ARTICLES, COMPARE_PATH, KB_PATH, TOPICS } from "@/lib/kb";
 import { PAGES, SITE_NAME, SITE_URL, type PageMeta } from "@/lib/page-meta";
@@ -23,7 +22,6 @@ function render(path: string) {
         <div className="h-10 md:h-[88px]" />
         <main>
           <Switch>
-            <Route path="/warranty" component={Warranty} />
             <Route path="/privacy" component={Privacy} />
             <Route path={COMPARE_PATH} component={CompareDevices} />
             <Route path={KB_PATH} component={KnowledgeBase} />
@@ -38,7 +36,7 @@ function render(path: string) {
 const kb = { name: "Help & Answers", path: KB_PATH };
 
 export const pages: PrerenderedPage[] = [
-  ...Object.values(PAGES).map((p) => ({ ...p, html: p === PAGES.privacy || p === PAGES.warranty ? render(p.path) : "", crumbs: [] })),
+  ...Object.values(PAGES).map((p) => ({ ...p, html: p === PAGES.privacy ? render(p.path) : "", crumbs: [] })),
   { title: "Help & Answers: computer and Wi-Fi help", description: "Plain answers about slow computers, Wi-Fi, buying a laptop, monitors, and Microsoft 365.", path: KB_PATH, html: render(KB_PATH), crumbs: [] },
   { title: "Compare laptops, tablets, and printers", description: "Pick any two laptops, tablets, or printers and see their specs, pros, and cons side by side.", path: COMPARE_PATH, html: render(COMPARE_PATH), crumbs: [kb, { name: "Compare devices", path: COMPARE_PATH }] },
   ...TOPICS.map((t) => {

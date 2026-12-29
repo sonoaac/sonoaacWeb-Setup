@@ -126,12 +126,12 @@ const ABOUT: Entry[] = [
   {
     id: "matching", service: "device-matching",
     says: ["help me choose a computer", "help me pick a laptop", "looking for a good laptop", "laptop for my son daughter",  "device matching", "what is device matching", "can you buy a laptop for me", "i need a new computer", "which laptop is best for me", "i need a new laptop", "i dont know what laptop to get", "best laptop for seniors", "find me a tablet", "pick a tablet for my mother", "buy a tablet for my dad", "do you sell computers", "what laptop should i buy", "computer for my grandchild school"],
-    reply: { text: "We find the right device for your needs and budget, set it up, and protect it from malware. It starts at $199, and the device itself is separate. Buy it through us and it comes with a one-year limited warranty.", link: { label: "Find a device", href: "/my-tech" }, book: "device-matching", contact: true, suggestions: ["What does the warranty cover?"] },
+    reply: { text: "We find the right device for your needs and budget, set it up, and protect it from malware. It starts at $199, and the device itself is separate.", link: { label: "Find a device", href: "/my-tech" }, book: "device-matching", contact: true, suggestions: ["What are your prices?"] },
   },
   {
     id: "warranty", service: "device-matching",
     says: ["warranty", "what does the warranty cover", "i dropped my laptop is it covered", "do you replace broken devices", "one year warranty", "what if my new device breaks", "i break the laptop you sold me", "guarantee on device", "how many replacements do i get", "can you replace it twice"],
-    reply: { text: "Devices you buy through us have the manufacturer's warranty plus our own one-year limited warranty. Ours replaces the device one time if it is accidentally broken in the first year. Software and virus work costs extra.", link: { label: "Read the warranty", href: "/warranty" }, contact: true },
+    reply: { text: "Most new devices come with a warranty from the company that made them. Call or text us with your question and we'll help you check.", contact: true },
   },
   {
     id: "domain", service: "web",
@@ -141,7 +141,7 @@ const ABOUT: Entry[] = [
   {
     id: "website", service: "web",
     says: ["build me a website", "website design", "i need a website for my business", "make a site", "online store", "update my website", "web development"],
-    reply: { text: `Yes, we build custom websites. ${PRICE.web}${QUOTE}`, link: { label: "See website work", href: "/services#web" }, book: "web", contact: true },
+    reply: { text: `Yes, we build custom websites. ${PRICE.web}${QUOTE}`, link: { label: "Try our website demos", href: "/demos" }, book: "web", contact: true },
   },
   {
     id: "business", service: "business-it",

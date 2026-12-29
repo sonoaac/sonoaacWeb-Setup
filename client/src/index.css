@@ -438,3 +438,6 @@ main .text-sm { font-size: 1rem; line-height: 1.6; }
   .help-bar > * { display: flex; align-items: center; justify-content: center; min-height: 56px; font-size: 19px; font-weight: 800; border-right: 1px solid #bbb; }
   .help-bar > :last-child { background: var(--snc-green); color: #031007; border-right: 0; }
 }
+/* The demos keep their own colors: the site theme turns white text black. */
+#root .site-demo .text-white.text-white.text-white { color: #fff !important; }
+#root .site-demo :is(.bg-gradient-to-r, .bg-gradient-to-t, .absolute, .relative) :is(h1, h2, h3):not([class*="text-gray"], [class*="text-slate"], [class*="text-purple"]) { color: #fff !important; }

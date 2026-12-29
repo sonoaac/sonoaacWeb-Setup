@@ -9,7 +9,6 @@ const ready: Promise<unknown> =
   path.startsWith("/knowledge-base/compare") ? import("@/pages/CompareDevices")
   : path.startsWith("/knowledge-base") ? import("@/pages/KnowledgeBase")
   : path.startsWith("/privacy") ? import("@/pages/Privacy")
-  : path.startsWith("/warranty") ? import("@/pages/Warranty")
   : Promise.resolve();
 
 ready.catch(() => {}).then(() => {

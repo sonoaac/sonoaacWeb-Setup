@@ -17,7 +17,7 @@ export const PAGES = {
   book: { title: "Book an appointment", description: "Pick a service and a time. Remote or on site in the New Jersey area.", path: "/book" },
   contact: { title: "Contact us", description: "Call or text (862) 423-8875, or send a message.", path: "/contact" },
   agreement: { title: "Service Agreement", description: "The terms for Sonoaac IT support, device, and web services.", path: "/service-agreement" },
-  warranty: { title: "One-Year Limited Warranty", description: "Devices bought through Sonoaac are replaced one time if they are accidentally broken in the first year.", path: "/warranty" },
+  demos: { title: "Website demos", description: "Try working examples of what we build into small business websites. Websites start at $499.", path: "/demos" },
   privacy: { title: "Privacy Policy", description: "No tracking, no ads, and no cookies of our own. What we receive when you contact us, and how to have it deleted.", path: "/privacy" },
 } satisfies Record<string, PageMeta>;
 

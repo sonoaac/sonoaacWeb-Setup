@@ -120,9 +120,6 @@ export default function ServiceAgreement() {
               <strong>Device Matching:</strong> includes setup and malware protection. No protection stops every threat.
             </p>
             <p>
-              <strong>Limited warranty:</strong> devices you buy through us come with the manufacturer's warranty plus our own one-year limited warranty. Ours replaces the device one time if it is accidentally broken in the first year. Software and virus work is not covered and costs extra. Read the <Link href="/warranty" className="underline underline-offset-2 font-bold text-white">full warranty</Link>, or call, text, or email us for a free copy.
-            </p>
-            <p>
               <strong>Returns:</strong> we tell you the return policy for a device in writing before you pay. Software you buy from another company follows that company's refund policy.
             </p>
           </Section>

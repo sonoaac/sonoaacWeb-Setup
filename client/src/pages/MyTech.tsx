@@ -143,7 +143,6 @@ export default function MyTech() {
                 "A device matched to your needs and budget",
                 "Full setup: accounts, software, and updates",
                 "Malware protection installed and configured",
-                "One-year limited warranty when you buy the device through us: we replace it one time if it is accidentally broken",
               ].map((item) => (
                 <li key={item} className="text-gray-300 text-sm">{item}</li>
               ))}
@@ -172,7 +171,7 @@ export default function MyTech() {
               Filter by Your Needs
             </h2>
             <p className="text-gray-400 text-sm mb-8">
-              Set your filters and we'll show matching pre-built options. Buy through us and get a <Link href="/warranty" className="underline underline-offset-2 font-bold text-white">one-year limited warranty</Link>, or buy from any store you like.
+              Set your filters and we'll show matching pre-built options. Buy through us or from any store you like.
             </p>
 
             {/* Filter controls */}
@@ -326,7 +325,7 @@ export default function MyTech() {
                 {
                   step: "03",
                   title: "Buy it through us or on your own",
-                  detail: "Buy the device through us and it comes with the manufacturer's warranty plus our one-year limited warranty for accidental breaks. You can also buy it from any retailer you like.",
+                  detail: "You can buy the device through us, or from any retailer you like.",
                 },
                 {
                   step: "04",

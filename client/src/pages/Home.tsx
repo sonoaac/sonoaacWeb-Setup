@@ -53,7 +53,7 @@ const serviceCards = [
   {
     title: "Device Matching",
     startingAt: "$199",
-    detail: "The right device for your needs and budget, with full setup and malware protection included. One-year limited warranty when you buy the device through us.",
+    detail: "The right device for your needs and budget, with full setup and malware protection included.",
     link: "/my-tech",
   },
   {

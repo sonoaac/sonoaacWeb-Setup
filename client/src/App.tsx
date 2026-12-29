@@ -19,7 +19,7 @@ const Contact = lazy(() => import("@/pages/Contact"));
 const Book = lazy(() => import("@/pages/Book"));
 const ServiceAgreement = lazy(() => import("@/pages/ServiceAgreement"));
 const KnowledgeBase = lazy(() => import("@/pages/KnowledgeBase"));
-const Warranty = lazy(() => import("@/pages/Warranty"));
+const Demos = lazy(() => import("@/pages/Demos"));
 const Privacy = lazy(() => import("@/pages/Privacy"));
 const CompareDevices = lazy(() => import("@/pages/CompareDevices"));
 const TrackTicket = lazy(() => import("@/pages/TrackTicket"));
@@ -64,7 +64,7 @@ function Router() {
         <Route path="/knowledge-base" component={KnowledgeBase} />
         <Route path="/knowledge-base/compare" component={CompareDevices} />
         <Route path="/knowledge-base/:slug" component={KnowledgeBase} />
-        <Route path="/warranty" component={Warranty} />
+        <Route path="/demos" component={Demos} />
         <Route path="/privacy" component={Privacy} />
         <Route path="/service-agreement" component={ServiceAgreement} />
         <Route path="/track/:token" component={TrackTicket} />
@@ -80,6 +80,8 @@ function Router() {
         <Route path="/buy-ready-computer"><RedirectTo to="/my-tech" /></Route>
         <Route path="/build-pc"><RedirectTo to="/my-tech" /></Route>
         <Route path="/my-tech/build-pc"><RedirectTo to="/my-tech" /></Route>
+        <Route path="/shop"><RedirectTo to="/my-tech" /></Route>
+        <Route path="/rentals"><RedirectTo to="/my-tech" /></Route>
         <Route path="/trade-in"><RedirectTo to="/my-tech" /></Route>
 
         <Route component={NotFound} />

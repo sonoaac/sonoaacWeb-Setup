@@ -61,9 +61,9 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/warranty">
+                <Link href="/demos">
                   <button className="text-green-700 text-xs hover:text-green-400 transition-colors uppercase tracking-[0.15em]">
-                    Device Warranty
+                    Website Demos
                   </button>
                 </Link>
               </li>
