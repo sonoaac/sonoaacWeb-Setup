@@ -114,16 +114,6 @@ export default function Services() {
           </motion.div>
 
           <motion.div {...fadeUp} className="mt-14">
-            <h3 id="remote" className="text-lg md:text-xl font-bold text-white mb-3 scroll-mt-28">
-              Remote Support
-            </h3>
-            <p className="text-gray-300 text-sm leading-relaxed max-w-xl">
-              Secure remote sessions via Zoom, AnyDesk, or TeamViewer. We connect to your
-              device with your consent and resolve issues in real time.
-            </p>
-          </motion.div>
-
-          <motion.div {...fadeUp} className="mt-14">
             <h3 id="onsite" className="text-lg md:text-xl font-bold text-white mb-3 scroll-mt-28">
               On-Site Visits
             </h3>

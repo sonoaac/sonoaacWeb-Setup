@@ -158,7 +158,7 @@ export default function MonitorIntro({ onComplete }: { onComplete: () => void })
                 transition={{ duration: 0.35 }}
               >
                 <img
-                  src="/images/sonoaaclogos.png"
+                  src="/images/sonoaac-mark-dark.png"
                   alt="Sonoaac"
                   style={{
                     height: "clamp(28px, 4vw, 48px)",

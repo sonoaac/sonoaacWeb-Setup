@@ -35,7 +35,7 @@ export function Navbar() {
   return (
     <div className="site-nav">
       <div className="site-nav-top">
-        <Link href="/" className="site-nav-logo"><img src="/images/sonoaaclogos.png" alt="" />Sonoaac</Link>
+        <Link href="/" className="site-nav-logo"><img src="/images/sonoaac-mark.png" alt="" />Sonoaac</Link>
         <div className="site-nav-contact">
           <a href="tel:+18624238875">Call or text (862) 423-8875</a>
           <Link href="/book" className="site-nav-book">Book</Link>

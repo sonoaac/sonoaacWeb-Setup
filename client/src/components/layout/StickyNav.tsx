@@ -131,7 +131,7 @@ export function StickyNav({ tabs, children, heroImage, showTabs = true }: Sticky
             <Link href="/">
               <button className="flex-shrink-0 cursor-pointer group flex items-center gap-3 mr-8 mt-2">
                 <motion.img
-                  src="/images/sonoaaclogos.png"
+                  src="/images/sonoaac-mark.png"
                   alt="Sonoaac"
                   className="h-12 w-auto"
                   whileHover={{ scale: 1.05 }}
